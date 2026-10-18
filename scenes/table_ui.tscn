@@ -1,0 +1,394 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/table_ui.gd" id="1_ui"]
+[ext_resource type="Script" path="res://scripts/ui/hand_view.gd" id="2_hand"]
+
+[node name="TableUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ui")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.046, 0.071, 0.082, 1)
+
+[node name="TopAccent" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.78, 0.65, 0.42, 1)
+
+[node name="ContentMargin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 42
+
+[node name="Layout" type="VBoxContainer" parent="ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Brand" type="VBoxContainer" parent="ContentMargin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RoundLabel" type="Label" parent="ContentMargin/Layout/Header/Brand"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MESA 01   /   MANO 00"
+
+[node name="Title" type="Label" parent="ContentMargin/Layout/Header/Brand"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "ORGAN BLACKJACK"
+
+[node name="Subtitle" type="Label" parent="ContentMargin/Layout/Header/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57, 0.64, 0.62, 1)
+theme_override_font_sizes/font_size = 22
+text = "LA CASA SIEMPRE ESPERA."
+
+[node name="Bank" type="VBoxContainer" parent="ContentMargin/Layout/Header"]
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BalanceCaption" type="Label" parent="ContentMargin/Layout/Header/Bank"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SALDO TOTAL"
+horizontal_alignment = 2
+
+[node name="Balance" type="Label" parent="ContentMargin/Layout/Header/Bank"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "100"
+horizontal_alignment = 2
+
+[node name="Currency" type="Label" parent="ContentMargin/Layout/Header/Bank"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57, 0.64, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "FICHAS"
+horizontal_alignment = 2
+
+[node name="HeaderLine" type="ColorRect" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.25, 0.32, 0.31, 1)
+
+[node name="Rules" type="Label" parent="ContentMargin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "BLACKJACK 3:2     /     VICTORIA 1:1     /     CRUPIER S17"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DealerPanel" type="PanelContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DealerLayout" type="VBoxContainer" parent="ContentMargin/Layout/DealerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DealerHeader" type="HBoxContainer" parent="ContentMargin/Layout/DealerPanel/DealerLayout"]
+layout_mode = 2
+
+[node name="DealerCaption" type="Label" parent="ContentMargin/Layout/DealerPanel/DealerLayout/DealerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "01   /   CRUPIER"
+
+[node name="DealerTotal" type="Label" parent="ContentMargin/Layout/DealerPanel/DealerLayout/DealerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "—"
+
+[node name="DealerCards" type="Control" parent="ContentMargin/Layout/DealerPanel/DealerLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_hand")
+
+[node name="StatusLayout" type="VBoxContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 124)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ResultRow" type="HBoxContainer" parent="ContentMargin/Layout/StatusLayout"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Status" type="Label" parent="ContentMargin/Layout/StatusLayout/ResultRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "TODO EMPIEZA CON UNA APUESTA"
+horizontal_alignment = 1
+
+[node name="NetChangeMotion" type="Control" parent="ContentMargin/Layout/StatusLayout/ResultRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NetChange" type="Label" parent="ContentMargin/Layout/StatusLayout/ResultRow/NetChangeMotion"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 52
+text = "+20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="ContentMargin/Layout/StatusLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.69, 0.67, 1)
+theme_override_font_sizes/font_size = 26
+text = "De 10 a 40 fichas · incrementos de 2"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BetPanel" type="PanelContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+
+[node name="BetLayout" type="VBoxContainer" parent="ContentMargin/Layout/BetPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BetCaption" type="Label" parent="ContentMargin/Layout/BetPanel/BetLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "ELIGE TU APUESTA"
+horizontal_alignment = 1
+
+[node name="BetControls" type="HBoxContainer" parent="ContentMargin/Layout/BetPanel/BetLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="DecreaseBet" type="Button" parent="ContentMargin/Layout/BetPanel/BetLayout/BetControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 144)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "−"
+
+[node name="BetValue" type="Label" parent="ContentMargin/Layout/BetPanel/BetLayout/BetControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 68
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseBet" type="Button" parent="ContentMargin/Layout/BetPanel/BetLayout/BetControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 144)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "+"
+
+[node name="PlayerPanel" type="PanelContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerLayout" type="VBoxContainer" parent="ContentMargin/Layout/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayerHeader" type="HBoxContainer" parent="ContentMargin/Layout/PlayerPanel/PlayerLayout"]
+layout_mode = 2
+
+[node name="PlayerCaption" type="Label" parent="ContentMargin/Layout/PlayerPanel/PlayerLayout/PlayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "02   /   TU MANO"
+
+[node name="PlayerTotal" type="Label" parent="ContentMargin/Layout/PlayerPanel/PlayerLayout/PlayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "—"
+
+[node name="PlayerCards" type="Control" parent="ContentMargin/Layout/PlayerPanel/PlayerLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_hand")
+
+[node name="Actions" type="VBoxContainer" parent="ContentMargin/Layout"]
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+
+[node name="PrimaryAction" type="Button" parent="ContentMargin/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+text = "REPARTIR   →"
+
+[node name="TurnActions" type="HBoxContainer" parent="ContentMargin/Layout/Actions"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Hit" type="Button" parent="ContentMargin/Layout/Actions/TurnActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PEDIR   +"
+
+[node name="Stand" type="Button" parent="ContentMargin/Layout/Actions/TurnActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PLANTARSE"
+
+[node name="FooterRow" type="HBoxContainer" parent="ContentMargin/Layout"]
+layout_mode = 2
+
+[node name="Footer" type="Label" parent="ContentMargin/Layout/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 21
+text = "UNA MESA. TU SUERTE."
+
+[node name="DeckInfo" type="Label" parent="ContentMargin/Layout/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "52 / 52 CARTAS"
+
+[node name="CollectionLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameOver" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.035, 0.04, 0.95)
+
+[node name="Center" type="CenterContainer" parent="GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="GameOver/Center"]
+custom_minimum_size = Vector2(860, 620)
+layout_mode = 2
+
+[node name="Layout" type="VBoxContainer" parent="GameOver/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="Caption" type="Label" parent="GameOver/Center/Panel/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.65, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "LA CASA CIERRA TU CUENTA"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="GameOver/Center/Panel/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "FIN DE PARTIDA"
+horizontal_alignment = 1
+
+[node name="FinalBalance" type="Label" parent="GameOver/Center/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "0 FICHAS"
+horizontal_alignment = 1
+
+[node name="FinalResult" type="Label" parent="GameOver/Center/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "No tienes las 10 fichas de la apuesta mínima."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Restart" type="Button" parent="GameOver/Center/Panel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 144)
+layout_mode = 2
+text = "NUEVA PARTIDA"

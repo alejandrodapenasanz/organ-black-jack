@@ -1,0 +1,32 @@
+# Godot caches and generated Android build tree. Keep .uid and .import metadata.
+.godot/
+/android/
+
+# Local build outputs and temporary files.
+/build/
+/dist/
+/exports/
+/tmp/
+/temp/
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local credentials, environment files and signing keys.
+.env
+.env.*
+!.env.example
+export_credentials.cfg
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+/.aws/
+/.codex/

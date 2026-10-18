@@ -1,0 +1,9 @@
+Retoma el desarrollo de Organ Blackjack.
+
+Lee AGENTS.md, PROJECT_STATUS.md y la documentación relevante. Inspecciona el estado de Git y los archivos modificados.
+
+Identifica el hito activo, la última tarea en curso, las pruebas pendientes y cualquier discrepancia entre el código y la documentación.
+
+Continúa únicamente con la siguiente tarea documentada, sin repetir trabajo ya verificado ni avanzar de hito sin autorización.
+
+Actualiza PROJECT_STATUS.md cuando completes una unidad verificable de trabajo.
