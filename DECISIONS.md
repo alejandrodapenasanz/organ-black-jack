@@ -763,3 +763,5 @@ ACCEPTED,2026-11-11. ?Apruebo APP-040: paridad de ojo?. Aprueba la propuesta com
 - **Alcance:** INF-T01; conservar el historial, crear el commit necesario con el estado actual y configurar/subir a un repositorio de la cuenta del usuario. La autorización amplía para esta tarea las restricciones históricas de D-015; no requiere repetir la aprobación del commit o del push.
 - **Destino:** `alejandrodapenasanz/organ-black-jack`, público. APP-041 APPROVED el 2026-12-26, respuesta literal «Público — aprobar APP-041». [Plan y verificación](docs/GITHUB_UPLOAD.md).
 - **Límites:** no cierre de hitos, cambios de gameplay, publicación en tiendas, firma de builds, licencia nueva ni automatizaciones. V2 se preserva como trabajo en curso; H12 mantiene los requisitos móviles pendientes.
+
+**Ejecución D-091, 2026-12-26:** IMPLEMENTED/VERIFIED, INF-T01 DONE. Repositorio público creado, origin/master configurados, instantánea48c4b2c subida y724archivos/204UID cotejados con el árbol remoto; historial inicial preservado. Godot4.7.2 importa la copia sin caché y24130comprobaciones headless pasan, V-100. No acredita cierre de V2/H12 ni entrega móvil.

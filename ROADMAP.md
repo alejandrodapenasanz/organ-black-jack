@@ -1,6 +1,6 @@
 # Roadmap de Organ Blackjack
 
-Actualización: 2026-12-26. Catálogo canónico; detalle operativo en PROJECT_STATUS. INF-T01 IN_PROGRESS por D-091/APP-041. V2 IN_PROGRESS por encargo maestro del propietario, D-085. H0–H11 COMPLETED (H11 APP-034/D-082); H12 BLOCKED por plataformas, sin cierre. IDs históricos preservados.
+Actualización: 2026-12-26. Catálogo canónico; detalle operativo en PROJECT_STATUS. INF-T01 DONE, subida pública verificada por V-100, D-091/APP-041. V2 IN_PROGRESS por encargo maestro del propietario, D-085. H0–H11 COMPLETED (H11 APP-034/D-082); H12 BLOCKED por plataformas, sin cierre. IDs históricos preservados.
 
 ## Estados y contadores
 
@@ -46,13 +46,13 @@ Estado: IN_PROGRESS
 | V2-T12 | QA v2 y regresión compatible. | TODO | Pruebas de subsistemas, integración/guardados/privacidad, render y móvil; límites reales, ningún P0 conocido. | V2-T03–11; equipos para evidencia física. |
 | V2-T13 | Documentación, entrega y aceptación. | TODO | Catorce documentos v2, seguimiento coherente, informe del alcance implementado y aceptación expresa del hito. | V2-T01–12. |
 
-## Infraestructura diferida
+## Infraestructura
 
-IDs permanentes `INF-Tnn` para infraestructura sin hito de gameplay. **1 tarea, 0 completadas, 0 verificadas, 1 pendiente, 0 bloqueadas.** Se cuenta aparte de las tareas H0–H9 y DOC. No añade criterios al cierre local de H0 ni inicia H9.
+IDs permanentes `INF-Tnn` para infraestructura sin hito de gameplay. **1 tarea, 1 completada, 1 verificada, 0 pendientes, 0 bloqueadas.** Se cuenta aparte de las tareas H0–H12, V2 y DOC. No añade criterios al cierre local de H0 ni inicia otro hito.
 
 | ID | Tarea y descripción | Estado | Criterios de aceptación | Dependencias |
 | --- | --- | --- | --- | --- |
-| INF-T01 | Subir el estado actual del proyecto a GitHub. | IN_PROGRESS | Acordar cuenta, repositorio y visibilidad; revisar contenido, conservar historial, verificar remote y coincidencia del commit publicado. No instalar herramientas ni automatizaciones sin encargo. | H0-T04; encargo explícito «Sube este juego a mi perfil de github», 2026-12-26; D-091. |
+| INF-T01 | Subir el estado actual del proyecto a GitHub. | DONE | Cuenta/repositorio/visibilidad aprobados APP-041; contenido revisado, historial conservado, origin configurado y commit/724archivos comprobados en GitHub. V-100 y docs/GITHUB_UPLOAD.md. Sin nuevas herramientas ni automatizaciones. | H0-T04; encargo explícito «Sube este juego a mi perfil de github», 2026-12-26; D-091/APP-041. |
 
 <a id="docs"></a>
 ## Mantenimiento documental

@@ -1,11 +1,11 @@
 # INF-T01 — Subida del proyecto a GitHub
 
-Fecha: 2026-12-26. Estado: preparación en curso. Encargo autorizado: «Sube este juego a mi perfil de github»; D-091.
+Fecha: 2026-12-26. Estado: **DONE**, subida pública verificada. Encargo autorizado: «Sube este juego a mi perfil de github»; D-091/APP-041.
 
 ## Destino preparado
 
 - Cuenta autenticada mediante GitHub CLI: `alejandrodapenasanz`.
-- Repositorio propuesto: `alejandrodapenasanz/organ-black-jack`; no existe en la cuenta al comprobarla.
+- Repositorio: [alejandrodapenasanz/organ-black-jack](https://github.com/alejandrodapenasanz/organ-black-jack); creado para esta tarea tras comprobar que no existía.
 - Visibilidad: **público**, elegida mediante APP-041 el 2026-12-26.
 - Conservar la rama `master` y el historial local existente, cuyo commit inicial es `ab6689274ce94fdee742afd769fba91e12f262f4`.
 - Incluir el estado actual del proyecto: código Godot, escenas, recursos, assets, metadatos `.uid`/`.import`, pruebas, herramientas y documentación, incluido el trabajo V2 aún en curso.
@@ -30,4 +30,8 @@ La subida guarda una instantánea de desarrollo, no acredita el cierre de V2/H12
 
 ## Resultado
 
-Repositorio público creado: https://github.com/alejandrodapenasanz/organ-black-jack. `origin` configurado mediante GitHub CLI. Comprobaciones de contenido e importación/pruebas completadas; pendiente commit/push y verificación del hash remoto.
+Repositorio público creado: [alejandrodapenasanz/organ-black-jack](https://github.com/alejandrodapenasanz/organ-black-jack). `origin=https://github.com/alejandrodapenasanz/organ-black-jack.git`; `master` sigue `origin/master` y es la rama predeterminada.
+
+Instantánea de código: `48c4b2cb5019589c5b78638f3f4c90d5db3d4793`, con el commit inicial `ab6689274ce94fdee742afd769fba91e12f262f4` como ancestro. `git push --set-upstream origin master` terminó con salida0. `git rev-parse HEAD` y `git ls-remote origin refs/heads/master` coincidieron. API GitHub `repos/alejandrodapenasanz/organ-black-jack/git/trees/<commit>?recursive=1` contrastada con `git ls-tree -r HEAD`:724archivos/204UID y todos los objetos coinciden, respuesta sin truncar. Visibilidad PUBLIC verificada; estado local limpio tras publicar. Registro local `.godot/github-published.json`.
+
+No se ha cambiado ningún archivo previo de código, escena, recurso o asset durante INF-T01; comparación SHA256 con el inventario inicial. Los documentos de seguimiento sí se actualizan para reflejar autorización, pruebas y tarea DONE; se publican en un commit posterior a la instantánea de código. Esta actualización documental no cambia la cobertura de pruebas. No queda trabajo funcional pendiente de INF-T01; V2/H12 mantienen sus pendientes propios.

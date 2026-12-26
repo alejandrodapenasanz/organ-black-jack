@@ -2,9 +2,9 @@
 
 Última actualización: **2026-12-26, Europe/Madrid**. Fuente: inspección del proyecto y ejecuciones actuales, no solo el historial del chat.
 
-## Trabajo activo INF-T01 — Subida a GitHub
+## Última tarea completada INF-T01 — Subida a GitHub
 
-IN_PROGRESS por encargo explícito «Sube este juego a mi perfil de github». D-091/APP-041 autorizan registrar y subir el estado actual al repositorio público `alejandrodapenasanz/organ-black-jack`, preservando el historial y los cambios acumulados. Rama `master`, HEAD inicial `ab6689274ce94fdee742afd769fba91e12f262f4`, sin remoto al iniciar. Revisión e importación sin caché completadas; tres suites, 24130 comprobaciones/0 fallos, V-100. Pendiente commit/push y verificación remota. No cambia el alcance ni cierra V2/H12. Las restricciones históricas de commit/remoto de los apartados siguientes describen sesiones anteriores y quedan ampliadas exclusivamente para INF-T01 por este encargo.
+**DONE**, 2026-12-26, por encargo «Sube este juego a mi perfil de github», D-091/APP-041. Repositorio público: [alejandrodapenasanz/organ-black-jack](https://github.com/alejandrodapenasanz/organ-black-jack). `origin` configurado, `master` sigue `origin/master`. Instantánea de código publicada: `48c4b2cb5019589c5b78638f3f4c90d5db3d4793`, conservando el ancestro `ab6689274ce94fdee742afd769fba91e12f262f4`. Hash local/remoto y los724archivos/204UID coinciden íntegramente; sin cachés/credenciales detectadas ni cambios de gameplay. El registro de cierre se guarda después como actualización documental, sin reescribir la instantánea. Revisión e importación sin caché y tres suites:24130comprobaciones/0fallos, V-100. [Evidencia y comandos](docs/GITHUB_UPLOAD.md). No cierra V2/H12. Las restricciones de commit/remoto de los apartados históricos quedan ampliadas exclusivamente para INF-T01 por este encargo.
 
 V2 contiene código y pruebas posteriores al resumen antiguo (V-097–099, núcleo/duelo/persistencia); los estados de entrega no se dan por completados por subirlos a GitHub. Se conserva ese trabajo en curso y sus límites de validación.
 
@@ -503,13 +503,13 @@ Registro anterior a H4/H5; el estado actual y sus pendientes están al comienzo 
 
 ## NEXT_ACTION
 
-**INF-T01:** revisar la instantánea completa, concretar destino/visibilidad, crear commit conservando el historial, configurar `origin`, subir y comprobar hash remoto. Después, retomar V2 desde sus fuentes y evidencias V-097–099, reconciliando el seguimiento antes de implementar más. Los requisitos móviles H12 siguen pendientes como se indica debajo.
+**INF-T01 completada:** no queda trabajo de subida pendiente. Próxima unidad de desarrollo: retomar V2 desde las fuentes y evidencias V-097–100, reconciliar sus estados de tareas e inspeccionar integración/QA visual antes de implementar más. No repetir decisiones APP-036–040 ni reconstruir núcleo/duelo existentes. Los requisitos móviles H12 siguen pendientes como se indica debajo; esta petición de subida no inicia otro hito.
 
 **H8-T01, dentro de H12:** resolver Q-H8-01 con equipos Android/iPhone disponibles (modelo/OS) y acceso a Mac/Xcode; concretar matriz y mínimos tras medición. La pregunta ya está pendiente. Luego H8-T04: entorno/identidades/firma, construir paquetes QA; H8-T02/03/05: matriz física H12-M01–10 y rendimiento. No repetir suites de escritorio salvo cambio/fallo relevante. APP-035 ya APPROVED; no volver a pedirla. H8-T06 solo tras candidato y autorización expresa de distribución/cierre.
 
 ## INTERRUPTED_WORK
 
-**Prioridad actual INF-T01:** preparación de la subida en curso; aún sin commit/remoto nuevos. Archivos de seguimiento tocados: ROADMAP y PROJECT_STATUS. Pendiente revisar contenido y visibilidad, registrar autorización D-091, publicar y verificar. V2 tiene cambios acumulados que se preservan como trabajo en curso; no ejecutar helpers históricos que sobrescriben documentos ni modificar el perfil del jugador. La descripción H12 siguiente es histórica y no niega el trabajo posterior de V2.
+**INF-T01 sin trabajo parcial ni procesos pendientes:** publicación y cotejo Git/GitHub completados. Solo se han editado README, PROJECT_STATUS, ROADMAP, DECISIONS, GAME_DESIGN, CHANGELOG, docs/APPROVALS, docs/VALIDATION y añadido docs/GITHUB_UPLOAD; código/assets/UID previos conservados byte a byte. V2 mantiene trabajo en curso, ahora versionado, con integración/QA visual/móvil y conciliación documental pendientes; no se declara terminado. Para reanudar, leer docs/v2/IMPLEMENTATION_ROADMAP.md y V-097–100, inspeccionar scripts/competitive, scripts/ui/duel_panel.gd y scripts/world antes de elegir la unidad faltante. No ejecutar helpers históricos que sobrescriben documentos ni modificar el perfil del jugador. La descripción H12 siguiente es histórica y no niega V2.
 
 **No hay código parcial ni procesos de pruebas en curso.** H12 bloqueado por requisitos externos identificados, no cerrado. Última unidad completa: H12-T05 y aceptación artísticaD-084; archivos y evidencias en docs/milestones/H12_POLISH_AND_RELEASE.md y V-094–096. Regresión99651headless/1500D3D12,12checks pack, benchmarks7checks por ejecución;82assets catalogados,184UID previos conservados/194actuales. Baselines .godot/h12-before.json y h12-resume-20261106.json; auditoría final .godot/h12-delivery-audit.json. No modificar perfil real.
 

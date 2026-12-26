@@ -1,8 +1,8 @@
 # Historial de cambios significativos
 
-## 2026-12-26 — INF-T01: preparación de subida pública a GitHub
+## 2026-12-26 — INF-T01: subida pública a GitHub completada
 
-D-091/APP-041 autorizan conservar el historial y subir la instantánea actual a `alejandrodapenasanz/organ-black-jack`, público. Incluye el trabajo V2 existente sin declararlo terminado. Revisión de archivos e historial sin coincidencias de los patrones de credenciales buscados; cachés/exportaciones excluidas. Importación Godot 4.7.2 desde copia sin caché y tres suites headless: 24130 comprobaciones/0 fallos, V-100. Se corrigen resúmenes desactualizados de aprobaciones V2 y su contador; no se modifica código, recursos ni reglas de juego. Publicación efectiva y hashes en [GITHUB_UPLOAD](docs/GITHUB_UPLOAD.md).
+D-091/APP-041 autorizan conservar el historial y subir la instantánea actual a `alejandrodapenasanz/organ-black-jack`, público. INF-T01 DONE: origin/master configurados, instantánea48c4b2c publicada y los724archivos/204UID cotejados con GitHub. Incluye el trabajo V2 existente sin declararlo terminado. Revisión de archivos e historial sin coincidencias de los patrones de credenciales buscados; cachés/exportaciones excluidas. Importación Godot 4.7.2 desde copia sin caché y tres suites headless: 24130 comprobaciones/0 fallos, V-100. Se corrigen resúmenes desactualizados de aprobaciones V2 y su contador; no se modifica código, recursos ni reglas de juego. Publicación efectiva y hashes en [GITHUB_UPLOAD](docs/GITHUB_UPLOAD.md).
 
 ## 2026-11-06 — H12: excepción artística aceptada y consolidación
 
