@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrganDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/organs/organ_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"cybernetic_eye"
+display_name = "OJO CIBERNÉTICO"
+description = "Consulta una vez por mano la siguiente carta real del mazo, sin extraerla."
+body_part = &"eye"
+ability_id = &"peek_next_card"
+rarity = 1
+base_price = 100
+commercial_available = true
+use_conditions = "Equipado y disponible. Apostarlo durante tu turno y consultar una vez por mano. También puedes seleccionarlo antes de repartir."

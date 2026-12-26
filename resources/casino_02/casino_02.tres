@@ -1,0 +1,560 @@
+[gd_resource type="Resource" script_class="RunCasinoConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/runs/run_dealer_definition.gd" id="1_y83dc"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_ability_definition.gd" id="2_7o28p"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_condition.gd" id="3_w4bea"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_effect.gd" id="4_6im6g"]
+[ext_resource type="Script" path="res://scripts/encounters/families/forced_wager_objective.gd" id="5_qadtq"]
+[ext_resource type="Script" path="res://scripts/encounters/families/forced_wager_step.gd" id="6_dtv5y"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_offer_definition.gd" id="7_n27ai"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_phase.gd" id="8_46g2b"]
+[ext_resource type="Script" path="res://scripts/encounters/pressure_threshold.gd" id="9_5dsn3"]
+[ext_resource type="Script" path="res://scripts/encounters/pressure_profile.gd" id="10_cjem0"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_definition.gd" id="11_7137n"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_transition.gd" id="12_crxgt"]
+[ext_resource type="PackedScene" path="res://scenes/visual/dealer.tscn" id="13_aa3du"]
+[ext_resource type="Script" path="res://scripts/runs/run_blackjack_rules.gd" id="14_vsoyv"]
+[ext_resource type="Script" path="res://scripts/encounters/families/price_of_freedom_objective.gd" id="15_kdlj8"]
+[ext_resource type="Script" path="res://scripts/encounters/bankruptcy_objective.gd" id="16_k8g2p"]
+[ext_resource type="Script" path="res://scripts/encounters/families/hand_countdown_objective.gd" id="17_exqyg"]
+[ext_resource type="Script" path="res://scripts/runs/run_casino_config.gd" id="18_7blgm"]
+
+[sub_resource type="Resource" id="Resource_hdxh8"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_w8uto"]
+script = ExtResource("4_6im6g")
+kind = 9
+target = &"future_wagers"
+amount = 4
+message = "RECARGO: +2 fichas en próximos escalones; no cambia apuestas comprometidas."
+
+[sub_resource type="Resource" id="Resource_g80nt"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_rua08"]
+script = ExtResource("2_7o28p")
+ability_id = &"surcharge"
+display_name = "Recargo documentado"
+description = "RECARGO: +2 fichas en próximos escalones; no cambia apuestas comprometidas."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_hdxh8")
+validity = SubResource("Resource_g80nt")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_w8uto")])
+
+[sub_resource type="Resource" id="Resource_5vutw"]
+script = ExtResource("6_dtv5y")
+step_id = &"payment_0"
+wager_units = 20
+
+[sub_resource type="Resource" id="Resource_pk87g"]
+script = ExtResource("6_dtv5y")
+step_id = &"payment_1"
+wager_units = 40
+
+[sub_resource type="Resource" id="Resource_kduaw"]
+script = ExtResource("6_dtv5y")
+step_id = &"payment_2"
+wager_units = 60
+
+[sub_resource type="Resource" id="Resource_uy6ni"]
+script = ExtResource("5_qadtq")
+steps = Array[ExtResource("6_dtv5y")]([SubResource("Resource_5vutw"), SubResource("Resource_pk87g"), SubResource("Resource_kduaw")])
+target_units = 360
+objective_id = &"forced_wager"
+display_name = "APUESTAS OBLIGATORIAS"
+
+[sub_resource type="Resource" id="Resource_y5guk"]
+script = ExtResource("8_46g2b")
+phase_id = &"procedure"
+display_name = "Registro"
+
+[sub_resource type="Resource" id="Resource_bkli1"]
+script = ExtResource("8_46g2b")
+phase_id = &"crisis"
+display_name = "Ejecución"
+
+[sub_resource type="Resource" id="Resource_4mt50"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_kpqow"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_0qy1y"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_4mt50")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_kpqow")])
+
+[sub_resource type="Resource" id="Resource_6qo04"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_oorb0"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_i0en7"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_6qo04")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_oorb0")])
+
+[sub_resource type="Resource" id="Resource_w8rvj"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_8axvu"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_f2uph"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_w8rvj")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_8axvu")])
+
+[sub_resource type="Resource" id="Resource_i2wfr"]
+script = ExtResource("10_cjem0")
+rules = Array[ExtResource("9_5dsn3")]([SubResource("Resource_0qy1y"), SubResource("Resource_i0en7"), SubResource("Resource_f2uph")])
+
+[sub_resource type="Resource" id="Resource_p3l28"]
+script = ExtResource("3_w4bea")
+mode = 3
+number = 30
+
+[sub_resource type="Resource" id="Resource_k4gpa"]
+script = ExtResource("12_crxgt")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_p3l28")
+message = "CAMBIO DE FASE · Ejecución"
+
+[sub_resource type="Resource" id="Resource_rwl0o"]
+script = ExtResource("11_7137n")
+definition_id = &"h11_forced_wager_2_1"
+objective = SubResource("Resource_uy6ni")
+pressure = SubResource("Resource_i2wfr")
+phases = Array[ExtResource("8_46g2b")]([SubResource("Resource_y5guk"), SubResource("Resource_bkli1")])
+transitions = Array[ExtResource("12_crxgt")]([SubResource("Resource_k4gpa")])
+abilities = Array[ExtResource("2_7o28p")]([SubResource("Resource_rua08")])
+
+[sub_resource type="Resource" id="Resource_ddsoy"]
+script = ExtResource("14_vsoyv")
+
+[sub_resource type="Resource" id="Resource_ecu4c"]
+script = ExtResource("1_y83dc")
+dealer_id = &"timekeeper"
+display_name = "EL FICHADOR"
+starting_chips = 80
+presentation_scene = ExtResource("13_aa3du")
+accent = Color(0.84705883, 0.45882353, 0.2627451, 1)
+rules = SubResource("Resource_ddsoy")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_rwl0o")
+appearance_id = &"timekeeper"
+personality = "Mide la vida en turnos y cuotas."
+
+[sub_resource type="Resource" id="Resource_2ry3j"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_2ertd"]
+script = ExtResource("4_6im6g")
+kind = 9
+target = &"price"
+amount = -20
+message = "CLÁUSULA: tras tres manos, precio de salida -10 fichas. Pago explícito, sin créditos permanentes."
+
+[sub_resource type="Resource" id="Resource_th20i"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_7wgc0"]
+script = ExtResource("2_7o28p")
+ability_id = &"renegotiate"
+display_name = "Cláusula de demora"
+description = "CLÁUSULA: tras tres manos, precio de salida -10 fichas. Pago explícito, sin créditos permanentes."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_2ry3j")
+validity = SubResource("Resource_th20i")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_2ertd")])
+
+[sub_resource type="Resource" id="Resource_svysi"]
+script = ExtResource("15_kdlj8")
+currency = 1
+price = 160
+objective_id = &"price_of_freedom"
+display_name = "COMPRA TU LIBERTAD"
+
+[sub_resource type="Resource" id="Resource_4jwuh"]
+script = ExtResource("8_46g2b")
+phase_id = &"procedure"
+display_name = "Registro"
+
+[sub_resource type="Resource" id="Resource_5ywwb"]
+script = ExtResource("8_46g2b")
+phase_id = &"crisis"
+display_name = "Ejecución"
+
+[sub_resource type="Resource" id="Resource_4w7rt"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_v4sxc"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_1yb21"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_4w7rt")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_v4sxc")])
+
+[sub_resource type="Resource" id="Resource_itjxt"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_c3q02"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_fuhp3"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_itjxt")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_c3q02")])
+
+[sub_resource type="Resource" id="Resource_maee7"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_x5dcg"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_o1bfo"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_maee7")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_x5dcg")])
+
+[sub_resource type="Resource" id="Resource_k02f6"]
+script = ExtResource("10_cjem0")
+rules = Array[ExtResource("9_5dsn3")]([SubResource("Resource_1yb21"), SubResource("Resource_fuhp3"), SubResource("Resource_o1bfo")])
+
+[sub_resource type="Resource" id="Resource_5y2s7"]
+script = ExtResource("3_w4bea")
+mode = 3
+field = &"hands"
+number = 3
+
+[sub_resource type="Resource" id="Resource_83bb6"]
+script = ExtResource("12_crxgt")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_5y2s7")
+message = "CAMBIO DE FASE · Ejecución"
+
+[sub_resource type="Resource" id="Resource_x5vmj"]
+script = ExtResource("11_7137n")
+definition_id = &"h11_price_of_freedom_2_2"
+objective = SubResource("Resource_svysi")
+pressure = SubResource("Resource_k02f6")
+phases = Array[ExtResource("8_46g2b")]([SubResource("Resource_4jwuh"), SubResource("Resource_5ywwb")])
+transitions = Array[ExtResource("12_crxgt")]([SubResource("Resource_83bb6")])
+abilities = Array[ExtResource("2_7o28p")]([SubResource("Resource_7wgc0")])
+
+[sub_resource type="Resource" id="Resource_od5yc"]
+script = ExtResource("14_vsoyv")
+
+[sub_resource type="Resource" id="Resource_7clth"]
+script = ExtResource("1_y83dc")
+dealer_id = &"notary"
+display_name = "LA NOTARIA"
+position = 2
+starting_chips = 120
+presentation_scene = ExtResource("13_aa3du")
+visual_variant = 1
+accent = Color(0.84705883, 0.45882353, 0.2627451, 1)
+rules = SubResource("Resource_od5yc")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_x5vmj")
+appearance_id = &"notary"
+personality = "Lee cada cláusula sin levantar la vista."
+
+[sub_resource type="Resource" id="Resource_cpjdc"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_5ykkw"]
+script = ExtResource("4_6im6g")
+message = "Reserva expuesta. Debes vaciarla; no hay alteración de cartas ni pagos."
+
+[sub_resource type="Resource" id="Resource_ikaus"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_1oxsk"]
+script = ExtResource("2_7o28p")
+ability_id = &"audit"
+display_name = "Auditoría de caja"
+description = "Reserva expuesta. Debes vaciarla; no hay alteración de cartas ni pagos."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_cpjdc")
+validity = SubResource("Resource_ikaus")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_5ykkw")])
+
+[sub_resource type="Resource" id="Resource_pehpn"]
+script = ExtResource("16_k8g2p")
+objective_id = &"bankruptcy"
+display_name = "AGOTA LA RESERVA DEL CRUPIER"
+
+[sub_resource type="Resource" id="Resource_kg6k4"]
+script = ExtResource("8_46g2b")
+phase_id = &"procedure"
+display_name = "Registro"
+
+[sub_resource type="Resource" id="Resource_s5adr"]
+script = ExtResource("8_46g2b")
+phase_id = &"crisis"
+display_name = "Ejecución"
+
+[sub_resource type="Resource" id="Resource_tbsnu"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_54m7s"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_xfysf"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_tbsnu")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_54m7s")])
+
+[sub_resource type="Resource" id="Resource_ps6f8"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_3yxey"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_vi6oy"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_ps6f8")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_3yxey")])
+
+[sub_resource type="Resource" id="Resource_18d8i"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_053y2"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_3fw2i"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_18d8i")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_053y2")])
+
+[sub_resource type="Resource" id="Resource_wsohl"]
+script = ExtResource("10_cjem0")
+rules = Array[ExtResource("9_5dsn3")]([SubResource("Resource_xfysf"), SubResource("Resource_vi6oy"), SubResource("Resource_3fw2i")])
+
+[sub_resource type="Resource" id="Resource_ng3br"]
+script = ExtResource("3_w4bea")
+mode = 3
+number = 30
+
+[sub_resource type="Resource" id="Resource_wjytg"]
+script = ExtResource("12_crxgt")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_ng3br")
+message = "CAMBIO DE FASE · Ejecución"
+
+[sub_resource type="Resource" id="Resource_fh73k"]
+script = ExtResource("11_7137n")
+definition_id = &"h11_bankruptcy_2_3"
+objective = SubResource("Resource_pehpn")
+pressure = SubResource("Resource_wsohl")
+phases = Array[ExtResource("8_46g2b")]([SubResource("Resource_kg6k4"), SubResource("Resource_s5adr")])
+transitions = Array[ExtResource("12_crxgt")]([SubResource("Resource_wjytg")])
+abilities = Array[ExtResource("2_7o28p")]([SubResource("Resource_1oxsk")])
+
+[sub_resource type="Resource" id="Resource_8m2f0"]
+script = ExtResource("14_vsoyv")
+
+[sub_resource type="Resource" id="Resource_4nsa7"]
+script = ExtResource("1_y83dc")
+dealer_id = &"foreman"
+display_name = "EL CAPATAZ"
+position = 3
+starting_chips = 180
+presentation_scene = ExtResource("13_aa3du")
+visual_variant = 2
+accent = Color(0.84705883, 0.45882353, 0.2627451, 1)
+rules = SubResource("Resource_8m2f0")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_fh73k")
+appearance_id = &"foreman"
+personality = "Sólo respeta una caja vacía."
+
+[sub_resource type="Resource" id="Resource_uyksu"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_7b7bl"]
+script = ExtResource("4_6im6g")
+message = "ÚLTIMO AVISO: PUSH también consume mano; el objetivo y el mazo no cambian."
+
+[sub_resource type="Resource" id="Resource_84y1n"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_odgtq"]
+script = ExtResource("2_7o28p")
+ability_id = &"deadline"
+display_name = "Último aviso"
+description = "ÚLTIMO AVISO: PUSH también consume mano; el objetivo y el mazo no cambian."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_uyksu")
+validity = SubResource("Resource_84y1n")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_7b7bl")])
+
+[sub_resource type="Resource" id="Resource_webky"]
+script = ExtResource("17_exqyg")
+target_units = 600
+initial_hands = 10
+objective_id = &"hand_countdown"
+display_name = "ALCANZA LA META ANTES DE AGOTAR LAS MANOS"
+
+[sub_resource type="Resource" id="Resource_taqhc"]
+script = ExtResource("8_46g2b")
+phase_id = &"procedure"
+display_name = "Registro"
+
+[sub_resource type="Resource" id="Resource_msfjt"]
+script = ExtResource("8_46g2b")
+phase_id = &"crisis"
+display_name = "Ejecución"
+
+[sub_resource type="Resource" id="Resource_he4lc"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_2ixc1"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_c1tia"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_he4lc")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_2ixc1")])
+
+[sub_resource type="Resource" id="Resource_w52f4"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_saa2d"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_sypvb"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_w52f4")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_saa2d")])
+
+[sub_resource type="Resource" id="Resource_cmlft"]
+script = ExtResource("3_w4bea")
+
+[sub_resource type="Resource" id="Resource_s4j6i"]
+script = ExtResource("4_6im6g")
+message = "DEUDA · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_xtfqt"]
+script = ExtResource("9_5dsn3")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_cmlft")
+effects = Array[ExtResource("4_6im6g")]([SubResource("Resource_s4j6i")])
+
+[sub_resource type="Resource" id="Resource_rfuhh"]
+script = ExtResource("10_cjem0")
+rules = Array[ExtResource("9_5dsn3")]([SubResource("Resource_c1tia"), SubResource("Resource_sypvb"), SubResource("Resource_xtfqt")])
+
+[sub_resource type="Resource" id="Resource_75jnx"]
+script = ExtResource("3_w4bea")
+mode = 3
+field = &"hands"
+number = 4
+
+[sub_resource type="Resource" id="Resource_pumu5"]
+script = ExtResource("12_crxgt")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_75jnx")
+message = "CAMBIO DE FASE · Ejecución"
+
+[sub_resource type="Resource" id="Resource_sk2qc"]
+script = ExtResource("11_7137n")
+definition_id = &"h11_hand_countdown_2_4"
+objective = SubResource("Resource_webky")
+pressure = SubResource("Resource_rfuhh")
+phases = Array[ExtResource("8_46g2b")]([SubResource("Resource_taqhc"), SubResource("Resource_msfjt")])
+transitions = Array[ExtResource("12_crxgt")]([SubResource("Resource_pumu5")])
+abilities = Array[ExtResource("2_7o28p")]([SubResource("Resource_odgtq")])
+
+[sub_resource type="Resource" id="Resource_6kos3"]
+script = ExtResource("14_vsoyv")
+
+[sub_resource type="Resource" id="Resource_hrb7s"]
+script = ExtResource("1_y83dc")
+dealer_id = &"auditor"
+display_name = "EL AUDITOR"
+position = 4
+starting_chips = 240
+presentation_scene = ExtResource("13_aa3du")
+visual_variant = 3
+accent = Color(0.84705883, 0.45882353, 0.2627451, 1)
+rules = SubResource("Resource_6kos3")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_sk2qc")
+appearance_id = &"auditor"
+personality = "Cierra el balance al agotar las manos."
+
+[resource]
+script = ExtResource("18_7blgm")
+casino_id = &"casino_02"
+display_name = "THE DEBT FACTORY"
+starting_chips = 120
+dealers = Array[ExtResource("1_y83dc")]([SubResource("Resource_ecu4c"), SubResource("Resource_7clth"), SubResource("Resource_4nsa7"), SubResource("Resource_hrb7s")])
+content_id = &"casino02_h11"
+first_clear_credits = 100
+completion_flag = &"debt_factory_cleared"
+environment_id = &"debt_factory"
+dialogue_path = "res://resources/world_expansion/dialogues.json"
+audio_path = "res://resources/world_expansion/audio_events.json"

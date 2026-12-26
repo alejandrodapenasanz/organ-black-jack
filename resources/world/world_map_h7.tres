@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="WorldCatalog" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_catalog.gd" id="catalog"]
+[ext_resource type="Script" path="res://scripts/world/world_location.gd" id="location"]
+
+[sub_resource type="Resource" id="Workshop"]
+script = ExtResource("location")
+location_id = &"workshop"
+display_name = "TALLER"
+description = "Estación clandestina de implantes. Compra piezas y prepara tu cuerpo antes de entrar al casino."
+kind = 0
+map_position = Vector3(-3.5, 0, 5)
+accent = Color(0.53, 0.79, 0.65, 1)
+initially_unlocked = true
+unlock_cost = 0
+destination = &"workshop"
+content_available = true
+
+[sub_resource type="Resource" id="Casino"]
+script = ExtResource("location")
+location_id = &"casino_01"
+display_name = "CASINO 01"
+description = "THE OPERATING ROOM. Cuatro crupieres en un antiguo ciberquirófano. Arriesga fichas y órganos; extrae tu beneficio."
+kind = 1
+map_position = Vector3(3, 0, -3.5)
+accent = Color(0.87, 0.65, 0.31, 1)
+initially_unlocked = true
+unlock_cost = 0
+destination = &"casino_01"
+content_available = true
+
+[sub_resource type="Resource" id="Sector02"]
+script = ExtResource("location")
+location_id = &"sector_02"
+display_name = "SECTOR 02"
+description = "Distrito industrial sellado. Destino futuro: su contenido y precio todavía no están disponibles."
+kind = 2
+map_position = Vector3(-4, 0, -12.5)
+accent = Color(0.53, 0.30, 0.27, 1)
+
+[sub_resource type="Resource" id="Sector03"]
+script = ExtResource("location")
+location_id = &"sector_03"
+display_name = "SECTOR 03"
+description = "Instalación fuera de servicio. Destino futuro: su contenido y precio todavía no están disponibles."
+kind = 2
+map_position = Vector3(4, 0, 13)
+accent = Color(0.53, 0.30, 0.27, 1)
+
+[resource]
+script = ExtResource("catalog")
+locations = Array[ExtResource("location")]([SubResource("Workshop"), SubResource("Casino"), SubResource("Sector02"), SubResource("Sector03")])

@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="WorldCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_location.gd" id="1_kin7j"]
+[ext_resource type="Resource" path="res://resources/casino_01/casino_01.tres" id="2_tyqmt"]
+[ext_resource type="PackedScene" path="res://casino_table.tscn" id="3_yuhtf"]
+[ext_resource type="Resource" path="res://resources/casino_02/casino_02.tres" id="4_g8vax"]
+[ext_resource type="Script" path="res://scripts/world/world_requirement.gd" id="5_r7shn"]
+[ext_resource type="Resource" path="res://resources/casino_03/casino_03.tres" id="6_4wpo0"]
+[ext_resource type="Resource" path="res://resources/casino_04/casino_04.tres" id="7_1xfix"]
+[ext_resource type="Script" path="res://scripts/world/world_catalog.gd" id="8_fqnn8"]
+
+[sub_resource type="Resource" id="Resource_wwgs7"]
+script = ExtResource("1_kin7j")
+location_id = &"workshop"
+display_name = "TALLER"
+description = "Estación clandestina de implantes. Compra piezas y prepara tu cuerpo antes de entrar al casino."
+kind = 0
+map_position = Vector3(-3.5, 0, 5)
+accent = Color(0.53, 0.79, 0.65, 1)
+initially_unlocked = true
+unlock_cost = 0
+destination = &"workshop"
+content_available = true
+visual_id = &"workshop"
+
+[sub_resource type="Resource" id="Resource_5nuwy"]
+script = ExtResource("1_kin7j")
+location_id = &"casino_01"
+display_name = "CASINO 01"
+description = "THE OPERATING ROOM. Cuatro crupieres en un antiguo ciberquirófano. Arriesga fichas y órganos; extrae tu beneficio."
+kind = 1
+map_position = Vector3(3, 0, -3.5)
+accent = Color(0.87, 0.65, 0.31, 1)
+initially_unlocked = true
+unlock_cost = 0
+destination = &"casino_01"
+content_available = true
+destination_scene = ExtResource("3_yuhtf")
+casino_config = ExtResource("2_tyqmt")
+visual_id = &"operating_room"
+
+[sub_resource type="Resource" id="Resource_4yvam"]
+script = ExtResource("5_r7shn")
+mode = 3
+target = &"casino_01"
+
+[sub_resource type="Resource" id="Resource_4bohn"]
+script = ExtResource("1_kin7j")
+location_id = &"casino_02"
+display_name = "CASINO 02"
+description = "THE DEBT FACTORY. Turnos, cuotas y contratos bajo la luz roja de una fábrica de deuda."
+kind = 1
+map_position = Vector3(-4, 0, -12.5)
+accent = Color(0.84705883, 0.45882353, 0.2627451, 1)
+unlock_cost = 75
+destination = &"casino_02"
+content_available = true
+destination_scene = ExtResource("3_yuhtf")
+casino_config = ExtResource("4_g8vax")
+requirement = SubResource("Resource_4yvam")
+visual_id = &"debt_factory"
+narrative = "El balance de la fábrica ha quedado cerrado."
+
+[sub_resource type="Resource" id="Resource_dcpfl"]
+script = ExtResource("5_r7shn")
+mode = 3
+target = &"casino_02"
+
+[sub_resource type="Resource" id="Resource_60xp8"]
+script = ExtResource("1_kin7j")
+location_id = &"casino_03"
+display_name = "CASINO 03"
+description = "THE RED MARKET. Cámaras frías, tasaciones y prótesis que todavía conservan un dueño."
+kind = 1
+map_position = Vector3(4, 0, 13)
+accent = Color(0.54509807, 0.72156864, 0.53333336, 1)
+unlock_cost = 150
+destination = &"casino_03"
+content_available = true
+destination_scene = ExtResource("3_yuhtf")
+casino_config = ExtResource("6_4wpo0")
+requirement = SubResource("Resource_dcpfl")
+visual_id = &"red_market"
+narrative = "El mercado reconoce tu procedencia."
+
+[sub_resource type="Resource" id="Resource_8jhqp"]
+script = ExtResource("5_r7shn")
+mode = 3
+target = &"casino_03"
+
+[sub_resource type="Resource" id="Resource_xvatj"]
+script = ExtResource("1_kin7j")
+location_id = &"casino_04"
+display_name = "CASINO 04"
+description = "THE BLACK CHAPEL. La última apuesta resuena entre altares, cables y campanas."
+kind = 1
+map_position = Vector3(5, 0, -22)
+accent = Color(0.6392157, 0.58431375, 0.7647059, 1)
+unlock_cost = 250
+destination = &"casino_04"
+content_available = true
+destination_scene = ExtResource("3_yuhtf")
+casino_config = ExtResource("7_1xfix")
+requirement = SubResource("Resource_8jhqp")
+visual_id = &"black_chapel"
+narrative = "La campana deja de reclamar tu nombre."
+
+[resource]
+script = ExtResource("8_fqnn8")
+locations = Array[ExtResource("1_kin7j")]([SubResource("Resource_wwgs7"), SubResource("Resource_5nuwy"), SubResource("Resource_4bohn"), SubResource("Resource_60xp8"), SubResource("Resource_xvatj")])
+content_version = 11

@@ -17,6 +17,10 @@
 Thumbs.db
 desktop.ini
 
+# Local bytecode from the H5 asset generator.
+__pycache__/
+*.pyc
+
 # Local credentials, environment files and signing keys.
 .env
 .env.*

@@ -1,0 +1,19 @@
+# Arquitectura de familias H9
+
+Extensión de H8 aceptado; no otro motor blackjack, cartera, inventario ni sistema de guardado. H9 define estrategias reutilizables; H10 configura cuatro encuentros de producción en [Casino01](casino-01-run-flow.md); las siete estrategias siguen siendo reutilizables.
+
+`RunSession` posee mesa/economía, órganos, riesgo×2 y `EncounterController`. `EncounterDefinition.objective` es una de siete Resources. `EncounterObjectiveFactory` restaura solo identificadores permitidos; nunca scripts desde JSON. `configuration/configuration_errors`, `definition_errors` y `entry_errors` separan parámetros, referencias y contexto real al entrar. Rechazo explicado no consume recursos; si el siguiente encuentro es inválido, la extracción sigue disponible.
+
+`EncounterObjective` recibe hechos públicos confirmados (`receive`), calcula progreso/terminal (`progress/evaluate/insolvency`), restricciones (`wager_constraint/allows_wager`), acciones (`action_cost/complete_action`) y modificadores explícitos. `refresh` resuelve desbloqueos; `offer_allowed` y la restricción de importe filtran ofertas incompatibles. `snapshot/restore_progress/validate_runtime` guardan progreso y comprueban su correspondencia con recibos/ofertas/unidades reales. Los nombres de órganos son presentación, los IDs siguen identificando unidades.
+
+Flujo: entrada validada→apuestas/decisión→compromiso único→blackjack→dinero→órgano→hechos confirmados/objetivo→terminal si corresponde→cola/ofertas→una fase→avisos/recogida→siguiente apuesta. Terminales prevalecen sobre efectos que podrían restaurar solvencia. Dismantlement aplica sus consecuencias declaradas una vez antes de comprobar todos los componentes. Price paga antes de confirmar victoria. No se hacen transferencias desde un Tween.
+
+Cancelación interna añade `HandTransaction.CANCELLED` y recibo `RunEconomy.cancellations`; devuelve el compromiso y estado orgánico previo, no cuenta como resultado ni rebobina el mazo. `HAND_CANCELLED` limpia transacción/oferta/cola pendiente sin cerrar permanentemente el encuentro. Estado de mesa CANCELLED es transitorio, se estabiliza antes de guardar. No UI de cancelación libre.
+
+Collar añade una estrategia de reloj: `GameController` convierte tiempo monotónico en intervalos, `RunSession.advance_clock` resuelve acciones autoritativas. No depende de FPS ni de la duración del Tween. El HUD se actualiza a10Hz; al pausar se congela SceneTree, manteniendo activo el controlador y el botón REANUDAR. Un epoch invalida corutinas pendientes; `TableUI.abort_hand_presentation` cancela tweens/secuencias, libera esperas y elimina cartas. Tests pueden inyectar intervalos por la misma ruta; producción usa `Time.get_ticks_msec`.
+
+Persistencia8 conserva configuración, progreso, recibos, reservas introducidas/retiradas y contrato decisivo del órgano. Decode es aislado/silencioso; solo después de validarlo el controlador aplica el abandono Collar aprobado y guarda antes de permitir interacción. Pausa no exonera cierre de proceso. Error al escribir mantiene bloqueo y retry del estado ya aplicado.
+
+Extender contenido: configurar `RunCasinoConfig/EncounterDefinition` y una estrategia existente; declarar condiciones/efectos/ofertas/recompensas por ID. Añadir una familia nueva requeriría contrato/factory/validadores/pruebas propios, no una rama en el liquidador. Producción conserva Bankruptcy y balance H6. Ejemplos ejecutables: `tests/fixtures/family_fixtures.gd`; perfil aislado en `tests/family_review.tscn`.
+
+Dependencias: Godot4.7.2/GDScript y módulos internos H2–H8, sin plugins/autoload nuevos ni cambios de renderer. El runner opcional `tools/validate_h9.py` usa biblioteca estándar Python; cada suite sigue siendo ejecutable directamente en Godot. [Esquema](encounter-config-schema.md), [matriz](../testing/H9_TEST_PLAN.md), [estado](../../PROJECT_STATUS.md).

@@ -9,10 +9,11 @@ Lee este archivo al comenzar cada sesión. El usuario decide producto, gameplay 
 - [ROADMAP.md](ROADMAP.md): catálogo canónico de tareas, IDs, estados, dependencias y aceptación. El resumen de estado debe coincidir con él.
 - [GAME_DESIGN.md](GAME_DESIGN.md): reglas confirmadas, propuestas y preguntas abiertas; [DECISIONS.md](DECISIONS.md): decisiones y sustituciones.
 - [CHANGELOG.md](CHANGELOG.md): cambios significativos. [README.md](README.md): ejecución y mapa técnico. [docs/VALIDATION.md](docs/VALIDATION.md): evidencias reproducibles de verificación.
+- [docs/APPROVALS.md](docs/APPROVALS.md): protocolo de solicitudes identificadas y registro de aprobaciones; consultar antes de preguntar o cerrar hitos.
 
 ## Inicio de sesión
 
-1. Lee este archivo, `PROJECT_STATUS.md` y el hito pertinente en `ROADMAP.md`; consulta diseño y decisiones si se ven afectados.
+1. Lee este archivo, `PROJECT_STATUS.md` y el hito pertinente en `ROADMAP.md`; consulta diseño y decisiones si se ven afectados y `docs/APPROVALS.md` antes de cualquier solicitud de aprobación.
 2. Comprueba Git (`git status`, raíz e historial si existen). Si no existe repositorio, regístralo; no supongas que hay un commit estable ni inicialices o hagas commits sin autorización.
 3. Inspecciona los archivos relevantes y cambios existentes. No sobrescribas trabajo del usuario. Si hay discrepancias, registra y corrige el estado documental según la evidencia.
 4. Identifica el ID de tarea, su alcance autorizado, dependencias y decisiones pendientes. Reanuda `INTERRUPTED_WORK` si corresponde; no repitas trabajo verificado sin un motivo concreto.
@@ -39,7 +40,14 @@ Usa GDScript tipado cuando sea razonable, `snake_case` para archivos/funciones, 
 - Si una tarea iniciada no puede avanzar sin una decisión y el usuario no puede responder, márcala `BLOCKED` y registra pregunta y forma de desbloqueo. Los hitos futuros sin autorización siguen `NOT_STARTED`; no conviertas todas sus tareas en bloqueos actuales.
 - Cada nueva idea recibe un ID del hito correspondiente. Conserva IDs anteriores, motivo y trazabilidad de sustituciones; no renumeres ni borres tareas silenciosamente. Una decisión sustituida queda `SUPERSEDED` y enlaza su reemplazo.
 - Para infraestructura diferida sin hito de gameplay, usa IDs permanentes `INF-Tnn` en el apartado transversal de ROADMAP; cuenta sus tareas por separado. INF-T01 reserva GitHub para autorización futura y no amplía los criterios de cierre de H0.
+- Para mantenimiento documental autorizado que no reabra un hito cerrado ni inicie otro, usa IDs `DOC-Tnn` en ROADMAP y cuenta esas tareas por separado. Documentar reglas futuras no equivale a implementarlas ni iniciar sus hitos.
 - D-015 autoriza el primer commit local de H0-T04, no remote/push/publicación ni automatizaciones. No vuelvas a pedir esa autorización local; comprueba estado e identidad. Tras crearlo, su hash se registra en PROJECT_STATUS como anotación posterior sin un segundo commit solo para incluir ese hash. Respeta el diff documental esperado hasta el siguiente cambio autorizado.
+
+## Protocolo permanente de aprobaciones
+
+Antes de preguntar, contrasta GAME_DESIGN, DECISIONS y docs/APPROVALS: no vuelvas a solicitar decisiones ya respondidas. Una aprobación nueva debe llevar APPROVAL ID permanente, hito/tarea, qué se aprueba, documento concreto, pasos exactos para verificar, resultado esperado y forma de responder para aprobar o rechazar. Usa el formato de docs/APPROVALS; no plantees aprobaciones genéricas ni reabras H0/H1 ya cerrados.
+
+Si una contradicción no puede resolverse con instrucciones explícitas, detén solo la parte afectada y formula una pregunta identificada; continúa el trabajo independiente autorizado. Registra cuestiones futuras como OPEN sin pedir decisiones que no bloqueen el encargo actual. Mantén separados estado de decisión (ACCEPTED, PROPOSED, OPEN, SUPERSEDED) y evidencia de ejecución (IMPLEMENTED, VERIFIED); no atribuyas ejecución a una regla aprobada.
 
 ## Interrupciones y pérdida de contexto
 

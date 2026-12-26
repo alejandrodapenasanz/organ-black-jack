@@ -422,6 +422,9 @@ func _test_scene() -> void:
 	_expect(scene != null, "Main scene loads")
 	var table := scene.instantiate()
 	var controller: GameController = table.get_node("GameController")
+	controller.runs_enabled = false # Preserve this pre-H6 fixture.
+	controller.development_controls = true
+	controller.persistence_enabled = false
 	controller.engine = BlackjackEngine.new(_deck([10, 10, 7, 9]))
 	controller.engine.balance = 10
 	controller.deal_delay = 0.001

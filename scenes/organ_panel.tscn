@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/organ_panel.gd" id="1"]
+
+[node name="OrganPanel" type="PanelContainer"]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EyeIcon" type="Control" parent="Layout/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Labels" type="VBoxContainer" parent="Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="OrganName" type="Label" parent="Layout/Header/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "OJO CIBERNÉTICO"
+
+[node name="OrganState" type="Label" parent="Layout/Header/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "DISPONIBLE · APUESTA OPCIONAL"
+autowrap_mode = 2
+
+[node name="OrganAction" type="Button" parent="Layout/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(252, 132)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "APOSTAR OJO"
+
+[node name="OrganDetail" type="Label" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Victoria: cooldown hasta otro crupier · Derrota: pérdida\nPUSH: 50% conservar y reutilizar · 50% perder"
+autowrap_mode = 2

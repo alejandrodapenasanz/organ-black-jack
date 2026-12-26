@@ -18,6 +18,9 @@ func _run() -> void:
 	var scene: PackedScene = load("res://casino_table.tscn")
 	var table := scene.instantiate()
 	var controller: GameController = table.get_node("GameController")
+	controller.runs_enabled = false # Preserve this pre-H6 fixture.
+	controller.development_controls = true
+	controller.persistence_enabled = false
 	controller.engine = BlackjackEngine.new(_preview_deck())
 	controller.deal_delay = 0.08
 	controller.dealer_delay = 0.12
@@ -65,6 +68,9 @@ func _run() -> void:
 	await process_frame
 	table = scene.instantiate()
 	controller = table.get_node("GameController")
+	controller.runs_enabled = false # Preserve this pre-H6 fixture.
+	controller.development_controls = true
+	controller.persistence_enabled = false
 	controller.engine = BlackjackEngine.new(_losing_deck())
 	controller.engine.balance = 10
 	controller.deal_delay = 0.001
@@ -142,7 +148,7 @@ func _layout_frames() -> void:
 
 func _check_layout(ui: TableUI) -> void:
 	var bounds := ui.get_global_rect()
-	for path: String in ["%Title", "%Balance", "%DealerCards", "%PlayerCards", "%Footer", "%BetValue", "%IncreaseBet"]:
+	for path: String in ["%Title", "%Balance", "%DealerCards", "%PlayerCards", "%InventoryAction", "%BetValue", "%IncreaseBet"]:
 		var control: Control = ui.get_node(path)
 		_expect(bounds.encloses(control.get_global_rect()), "%s inside viewport at %s" % [path, root.size])
 	var actions: Control = ui.get_node("%PrimaryAction") if ui.get_node("%PrimaryAction").visible else ui.get_node("%TurnActions")

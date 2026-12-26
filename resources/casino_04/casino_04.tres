@@ -1,0 +1,710 @@
+[gd_resource type="Resource" script_class="RunCasinoConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/runs/run_dealer_definition.gd" id="1_rtorx"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_ability_definition.gd" id="2_melis"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_condition.gd" id="3_v1k7a"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_effect.gd" id="4_ol5wv"]
+[ext_resource type="Script" path="res://scripts/encounters/families/hand_countdown_objective.gd" id="5_ewk5q"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_offer_definition.gd" id="6_0a5iy"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_phase.gd" id="7_6y81x"]
+[ext_resource type="Script" path="res://scripts/encounters/pressure_threshold.gd" id="8_rkgoe"]
+[ext_resource type="Script" path="res://scripts/encounters/pressure_profile.gd" id="9_r574t"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_definition.gd" id="10_fsu1k"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_transition.gd" id="11_jh76n"]
+[ext_resource type="PackedScene" path="res://scenes/visual/dealer.tscn" id="12_a6b3l"]
+[ext_resource type="Script" path="res://scripts/runs/run_blackjack_rules.gd" id="13_03o27"]
+[ext_resource type="Script" path="res://scripts/encounters/families/last_organ_objective.gd" id="14_tis41"]
+[ext_resource type="Script" path="res://scripts/encounters/families/dismantlement_component.gd" id="15_ho4at"]
+[ext_resource type="Script" path="res://scripts/encounters/families/dismantlement_objective.gd" id="16_5nw5i"]
+[ext_resource type="Script" path="res://scripts/encounters/families/collar_objective.gd" id="17_eqbiu"]
+[ext_resource type="Script" path="res://scripts/runs/run_casino_config.gd" id="18_odb27"]
+
+[sub_resource type="Resource" id="Resource_rcaql"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_bb0re"]
+script = ExtResource("4_ol5wv")
+message = "ÚLTIMO AVISO: PUSH también consume mano; el objetivo y el mazo no cambian."
+
+[sub_resource type="Resource" id="Resource_lcj6b"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_4yrgs"]
+script = ExtResource("2_melis")
+ability_id = &"deadline"
+display_name = "Último aviso"
+description = "ÚLTIMO AVISO: PUSH también consume mano; el objetivo y el mazo no cambian."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_rcaql")
+validity = SubResource("Resource_lcj6b")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_bb0re")])
+
+[sub_resource type="Resource" id="Resource_4aull"]
+script = ExtResource("5_ewk5q")
+target_units = 480
+initial_hands = 8
+objective_id = &"hand_countdown"
+display_name = "ALCANZA LA META ANTES DE AGOTAR LAS MANOS"
+
+[sub_resource type="Resource" id="Resource_rb6r0"]
+script = ExtResource("7_6y81x")
+phase_id = &"procedure"
+display_name = "Liturgia"
+
+[sub_resource type="Resource" id="Resource_41dqt"]
+script = ExtResource("7_6y81x")
+phase_id = &"crisis"
+display_name = "Sacrificio"
+
+[sub_resource type="Resource" id="Resource_ix5ek"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_qnt5t"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_odl5w"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_ix5ek")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_qnt5t")])
+
+[sub_resource type="Resource" id="Resource_tdj7k"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_vaygf"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_qd64r"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_tdj7k")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_vaygf")])
+
+[sub_resource type="Resource" id="Resource_ph1td"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_ta2cq"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_nt377"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_ph1td")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_ta2cq")])
+
+[sub_resource type="Resource" id="Resource_4ocn7"]
+script = ExtResource("9_r574t")
+rules = Array[ExtResource("8_rkgoe")]([SubResource("Resource_odl5w"), SubResource("Resource_qd64r"), SubResource("Resource_nt377")])
+
+[sub_resource type="Resource" id="Resource_pbmw3"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"hands"
+number = 4
+
+[sub_resource type="Resource" id="Resource_bv8we"]
+script = ExtResource("11_jh76n")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_pbmw3")
+message = "CAMBIO DE FASE · Sacrificio"
+
+[sub_resource type="Resource" id="Resource_c7pju"]
+script = ExtResource("10_fsu1k")
+definition_id = &"h11_hand_countdown_4_1"
+objective = SubResource("Resource_4aull")
+pressure = SubResource("Resource_4ocn7")
+phases = Array[ExtResource("7_6y81x")]([SubResource("Resource_rb6r0"), SubResource("Resource_41dqt")])
+transitions = Array[ExtResource("11_jh76n")]([SubResource("Resource_bv8we")])
+abilities = Array[ExtResource("2_melis")]([SubResource("Resource_4yrgs")])
+
+[sub_resource type="Resource" id="Resource_58k11"]
+script = ExtResource("13_03o27")
+
+[sub_resource type="Resource" id="Resource_ivevx"]
+script = ExtResource("1_rtorx")
+dealer_id = &"sexton"
+display_name = "EL SACRISTÁN"
+starting_chips = 120
+presentation_scene = ExtResource("12_a6b3l")
+accent = Color(0.6392157, 0.58431375, 0.7647059, 1)
+rules = SubResource("Resource_58k11")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_c7pju")
+appearance_id = &"sexton"
+personality = "Cuenta manos como plegarias."
+
+[sub_resource type="Resource" id="Resource_grbdr"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"hands"
+number = 1
+
+[sub_resource type="Resource" id="Resource_02eh1"]
+script = ExtResource("4_ol5wv")
+message = "Tu ojo es la garantía. Perderlo termina la run; no se entrega ni reemplaza ningún órgano."
+
+[sub_resource type="Resource" id="Resource_kvg6g"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_dk8mb"]
+script = ExtResource("2_melis")
+ability_id = &"critical_audit"
+display_name = "Inspección del ojo"
+description = "Tu ojo es la garantía. Perderlo termina la run; no se entrega ni reemplaza ningún órgano."
+phase_id = &"procedure"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_grbdr")
+validity = SubResource("Resource_kvg6g")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_02eh1")])
+
+[sub_resource type="Resource" id="Resource_23gtv"]
+script = ExtResource("14_tis41")
+critical_id = &"equipped_eye_at_entry"
+decisive_offer = &"critical_extraction"
+objective_id = &"last_organ"
+display_name = "ÚLTIMO ÓRGANO"
+
+[sub_resource type="Resource" id="Resource_oi2k5"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_ajn1t"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_6nqn7"]
+script = ExtResource("6_0a5iy")
+offer_id = &"critical_extraction"
+phase_id = &"crisis"
+required_pressure = 0
+initial_tokens = 0
+stake = 0
+win_bonus = 0
+currency = 2
+display_name = "Apuesta del ojo crítico"
+description = "Apuesta20 y el ojo real equipado al entrar. WIN conserva y gana; LOSS pierde ojo y run; PUSH conserva sin sorteo. Cooldown permite arriesgar, sin habilidad."
+automatic = true
+repeatable = true
+wager_units = 40
+condition = SubResource("Resource_oi2k5")
+validity = SubResource("Resource_ajn1t")
+
+[sub_resource type="Resource" id="Resource_5rpjq"]
+script = ExtResource("7_6y81x")
+phase_id = &"procedure"
+display_name = "Liturgia"
+
+[sub_resource type="Resource" id="Resource_nwfl1"]
+script = ExtResource("7_6y81x")
+phase_id = &"crisis"
+display_name = "Sacrificio"
+
+[sub_resource type="Resource" id="Resource_i1fi1"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_4s808"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_orhti"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_i1fi1")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_4s808")])
+
+[sub_resource type="Resource" id="Resource_pgb60"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_tsh17"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_jguxh"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_pgb60")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_tsh17")])
+
+[sub_resource type="Resource" id="Resource_hchgb"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_2vyds"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_i8bda"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_hchgb")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_2vyds")])
+
+[sub_resource type="Resource" id="Resource_bmalq"]
+script = ExtResource("9_r574t")
+rules = Array[ExtResource("8_rkgoe")]([SubResource("Resource_orhti"), SubResource("Resource_jguxh"), SubResource("Resource_i8bda")])
+
+[sub_resource type="Resource" id="Resource_ws5ib"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"hands"
+number = 3
+
+[sub_resource type="Resource" id="Resource_wofuq"]
+script = ExtResource("11_jh76n")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_ws5ib")
+message = "CAMBIO DE FASE · Sacrificio"
+
+[sub_resource type="Resource" id="Resource_fknry"]
+script = ExtResource("10_fsu1k")
+definition_id = &"h11_last_organ_4_2"
+objective = SubResource("Resource_23gtv")
+pressure = SubResource("Resource_bmalq")
+phases = Array[ExtResource("7_6y81x")]([SubResource("Resource_5rpjq"), SubResource("Resource_nwfl1")])
+transitions = Array[ExtResource("11_jh76n")]([SubResource("Resource_wofuq")])
+abilities = Array[ExtResource("2_melis")]([SubResource("Resource_dk8mb")])
+offers = Array[ExtResource("6_0a5iy")]([SubResource("Resource_6nqn7")])
+
+[sub_resource type="Resource" id="Resource_74hwb"]
+script = ExtResource("13_03o27")
+
+[sub_resource type="Resource" id="Resource_m6dlv"]
+script = ExtResource("1_rtorx")
+dealer_id = &"confessor"
+display_name = "LA CONFESORA"
+position = 2
+starting_chips = 180
+presentation_scene = ExtResource("12_a6b3l")
+visual_variant = 1
+accent = Color(0.6392157, 0.58431375, 0.7647059, 1)
+rules = SubResource("Resource_74hwb")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_fknry")
+critical_slot = &"eye"
+appearance_id = &"confessor"
+personality = "Exige testimonio en carne propia."
+
+[sub_resource type="Resource" id="Resource_ng3b1"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_k787y"]
+script = ExtResource("4_ol5wv")
+kind = 1
+amount = 10
+message = "El primer componente desconectado eleva la presión10. Las extracciones restantes dependen de la anterior."
+
+[sub_resource type="Resource" id="Resource_yth5i"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_ko1t2"]
+script = ExtResource("2_melis")
+ability_id = &"support_failure"
+display_name = "Fallo del soporte"
+description = "El primer componente desconectado eleva la presión10. Las extracciones restantes dependen de la anterior."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_ng3b1")
+validity = SubResource("Resource_yth5i")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_k787y")])
+
+[sub_resource type="Resource" id="Resource_wxwen"]
+script = ExtResource("4_ol5wv")
+kind = 6
+target = &"component_0"
+amount = 1
+message = "CABLE DE OFRENDA EXTRAÍDO · Sin objeto de inventario."
+
+[sub_resource type="Resource" id="Resource_5lv1e"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"hands"
+number = 1
+
+[sub_resource type="Resource" id="Resource_bhqkr"]
+script = ExtResource("15_ho4at")
+component_id = &"component_0"
+display_name = "CABLE DE OFRENDA"
+component_type = &"implant"
+offer_id = &"extract_0"
+unlock = SubResource("Resource_5lv1e")
+consequences = Array[ExtResource("4_ol5wv")]([SubResource("Resource_wxwen")])
+
+[sub_resource type="Resource" id="Resource_mbhf1"]
+script = ExtResource("4_ol5wv")
+kind = 6
+target = &"component_1"
+amount = 1
+message = "RELICARIO EXTRAÍDO · Sin objeto de inventario."
+
+[sub_resource type="Resource" id="Resource_j4hnt"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_hw8y6"]
+script = ExtResource("15_ho4at")
+component_id = &"component_1"
+display_name = "RELICARIO"
+component_type = &"implant"
+offer_id = &"extract_1"
+dependencies = Array[StringName]([&"component_0"])
+unlock = SubResource("Resource_j4hnt")
+consequences = Array[ExtResource("4_ol5wv")]([SubResource("Resource_mbhf1")])
+
+[sub_resource type="Resource" id="Resource_vnfj1"]
+script = ExtResource("4_ol5wv")
+kind = 6
+target = &"component_2"
+amount = 1
+message = "NÚCLEO VOTIVO EXTRAÍDO · Sin objeto de inventario."
+
+[sub_resource type="Resource" id="Resource_0u8c2"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_4bnu6"]
+script = ExtResource("15_ho4at")
+component_id = &"component_2"
+display_name = "NÚCLEO VOTIVO"
+component_type = &"implant"
+offer_id = &"extract_2"
+dependencies = Array[StringName]([&"component_1"])
+unlock = SubResource("Resource_0u8c2")
+consequences = Array[ExtResource("4_ol5wv")]([SubResource("Resource_vnfj1")])
+
+[sub_resource type="Resource" id="Resource_cnsp3"]
+script = ExtResource("16_5nw5i")
+components = Array[ExtResource("15_ho4at")]([SubResource("Resource_bhqkr"), SubResource("Resource_hw8y6"), SubResource("Resource_4bnu6")])
+objective_id = &"dismantlement"
+display_name = "DESMANTELAMIENTO"
+
+[sub_resource type="Resource" id="Resource_hwfjk"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_yrkyr"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_7ck27"]
+script = ExtResource("6_0a5iy")
+offer_id = &"extract_0"
+phase_id = &"procedure"
+required_pressure = 0
+initial_tokens = 0
+stake = 0
+win_bonus = 0
+currency = 2
+display_name = "Extraer CABLE DE OFRENDA"
+description = "WIN extrae componente; LOSS permite reintentar; PUSH conserva oportunidad. Órgano opcional con reglas normales. Sin órganos de recompensa."
+automatic = true
+repeatable = true
+wager_units = 40
+condition = SubResource("Resource_hwfjk")
+validity = SubResource("Resource_yrkyr")
+
+[sub_resource type="Resource" id="Resource_0ygeo"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_0vlpo"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_fn0ha"]
+script = ExtResource("6_0a5iy")
+offer_id = &"extract_1"
+phase_id = &"crisis"
+required_pressure = 0
+initial_tokens = 0
+stake = 0
+win_bonus = 0
+currency = 2
+display_name = "Extraer RELICARIO"
+description = "WIN extrae componente; LOSS permite reintentar; PUSH conserva oportunidad. Órgano opcional con reglas normales. Sin órganos de recompensa."
+automatic = true
+repeatable = true
+wager_units = 40
+condition = SubResource("Resource_0ygeo")
+validity = SubResource("Resource_0vlpo")
+
+[sub_resource type="Resource" id="Resource_wf7ve"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_40tw6"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_coh8p"]
+script = ExtResource("6_0a5iy")
+offer_id = &"extract_2"
+phase_id = &"crisis"
+required_pressure = 0
+initial_tokens = 0
+stake = 0
+win_bonus = 0
+currency = 2
+display_name = "Extraer NÚCLEO VOTIVO"
+description = "WIN extrae componente; LOSS permite reintentar; PUSH conserva oportunidad. Órgano opcional con reglas normales. Sin órganos de recompensa."
+automatic = true
+repeatable = true
+wager_units = 40
+condition = SubResource("Resource_wf7ve")
+validity = SubResource("Resource_40tw6")
+
+[sub_resource type="Resource" id="Resource_w06xf"]
+script = ExtResource("7_6y81x")
+phase_id = &"procedure"
+display_name = "Liturgia"
+
+[sub_resource type="Resource" id="Resource_hpos2"]
+script = ExtResource("7_6y81x")
+phase_id = &"crisis"
+display_name = "Sacrificio"
+
+[sub_resource type="Resource" id="Resource_wh30m"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_o6mth"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_dfonq"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_wh30m")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_o6mth")])
+
+[sub_resource type="Resource" id="Resource_ldl6l"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_qpl0s"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_x3xcu"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_ldl6l")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_qpl0s")])
+
+[sub_resource type="Resource" id="Resource_5uhdh"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_hgg5m"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_ormaq"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_5uhdh")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_hgg5m")])
+
+[sub_resource type="Resource" id="Resource_nhweu"]
+script = ExtResource("9_r574t")
+rules = Array[ExtResource("8_rkgoe")]([SubResource("Resource_dfonq"), SubResource("Resource_x3xcu"), SubResource("Resource_ormaq")])
+
+[sub_resource type="Resource" id="Resource_gaesc"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"flag"
+comparison = "eq"
+text = "component_0"
+
+[sub_resource type="Resource" id="Resource_hmogb"]
+script = ExtResource("11_jh76n")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_gaesc")
+message = "CAMBIO DE FASE · Sacrificio"
+
+[sub_resource type="Resource" id="Resource_6oy23"]
+script = ExtResource("10_fsu1k")
+definition_id = &"h11_dismantlement_4_3"
+objective = SubResource("Resource_cnsp3")
+pressure = SubResource("Resource_nhweu")
+phases = Array[ExtResource("7_6y81x")]([SubResource("Resource_w06xf"), SubResource("Resource_hpos2")])
+transitions = Array[ExtResource("11_jh76n")]([SubResource("Resource_hmogb")])
+abilities = Array[ExtResource("2_melis")]([SubResource("Resource_ko1t2")])
+offers = Array[ExtResource("6_0a5iy")]([SubResource("Resource_7ck27"), SubResource("Resource_fn0ha"), SubResource("Resource_coh8p")])
+
+[sub_resource type="Resource" id="Resource_grqf7"]
+script = ExtResource("13_03o27")
+
+[sub_resource type="Resource" id="Resource_qe4q6"]
+script = ExtResource("1_rtorx")
+dealer_id = &"reliquary"
+display_name = "EL RELICARIO"
+position = 3
+starting_chips = 260
+presentation_scene = ExtResource("12_a6b3l")
+visual_variant = 2
+accent = Color(0.6392157, 0.58431375, 0.7647059, 1)
+rules = SubResource("Resource_grqf7")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_6oy23")
+appearance_id = &"reliquary"
+personality = "Su cuerpo sostiene tres reliquias mecánicas."
+
+[sub_resource type="Resource" id="Resource_2rgsv"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_avxct"]
+script = ExtResource("4_ol5wv")
+message = "El reloj sigue: gana quien tenga más fichas al finalizar. Empate: muerte súbita. La reserva inicial iguala tus fichas."
+
+[sub_resource type="Resource" id="Resource_3x2kh"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_lrbk5"]
+script = ExtResource("2_melis")
+ability_id = &"bell"
+display_name = "Campana de sentencia"
+description = "El reloj sigue: gana quien tenga más fichas al finalizar. Empate: muerte súbita. La reserva inicial iguala tus fichas."
+phase_id = &"crisis"
+pressure_cost = 0
+duration_hands = 1
+cooldown_hands = 0
+automatic = true
+repeatable = false
+condition = SubResource("Resource_2rgsv")
+validity = SubResource("Resource_3x2kh")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_avxct")])
+
+[sub_resource type="Resource" id="Resource_w3wk4"]
+script = ExtResource("17_eqbiu")
+duration_ms = 60000
+decision_limit_ms = 5000
+between_hands_ms = 2000
+sudden_wager_units = 40
+automatic_bet_policy = &"previous_or_minimum"
+initial_balance_policy = &"match_player_run_balance"
+objective_id = &"collar"
+display_name = "EL COLLAR"
+
+[sub_resource type="Resource" id="Resource_v473q"]
+script = ExtResource("7_6y81x")
+phase_id = &"procedure"
+display_name = "Liturgia"
+
+[sub_resource type="Resource" id="Resource_xij5c"]
+script = ExtResource("7_6y81x")
+phase_id = &"crisis"
+display_name = "Sacrificio"
+
+[sub_resource type="Resource" id="Resource_qh1p7"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_ibktg"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 30"
+
+[sub_resource type="Resource" id="Resource_sjd8d"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_30"
+condition = SubResource("Resource_qh1p7")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_ibktg")])
+
+[sub_resource type="Resource" id="Resource_sklab"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_m605n"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 60"
+
+[sub_resource type="Resource" id="Resource_oppde"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_60"
+value = 60
+condition = SubResource("Resource_sklab")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_m605n")])
+
+[sub_resource type="Resource" id="Resource_kb3w1"]
+script = ExtResource("3_v1k7a")
+
+[sub_resource type="Resource" id="Resource_5k47v"]
+script = ExtResource("4_ol5wv")
+message = "RITO · PRESIÓN 90"
+
+[sub_resource type="Resource" id="Resource_57gtq"]
+script = ExtResource("8_rkgoe")
+effect_id = &"pressure_90"
+value = 90
+condition = SubResource("Resource_kb3w1")
+effects = Array[ExtResource("4_ol5wv")]([SubResource("Resource_5k47v")])
+
+[sub_resource type="Resource" id="Resource_qlpk3"]
+script = ExtResource("9_r574t")
+rules = Array[ExtResource("8_rkgoe")]([SubResource("Resource_sjd8d"), SubResource("Resource_oppde"), SubResource("Resource_57gtq")])
+
+[sub_resource type="Resource" id="Resource_g0xrd"]
+script = ExtResource("3_v1k7a")
+mode = 3
+field = &"hands"
+number = 3
+
+[sub_resource type="Resource" id="Resource_32oas"]
+script = ExtResource("11_jh76n")
+transition_id = &"crisis_transition"
+from_phase = &"procedure"
+to_phase = &"crisis"
+condition = SubResource("Resource_g0xrd")
+message = "CAMBIO DE FASE · Sacrificio"
+
+[sub_resource type="Resource" id="Resource_iyi22"]
+script = ExtResource("10_fsu1k")
+definition_id = &"h11_collar_4_4"
+objective = SubResource("Resource_w3wk4")
+pressure = SubResource("Resource_qlpk3")
+phases = Array[ExtResource("7_6y81x")]([SubResource("Resource_v473q"), SubResource("Resource_xij5c")])
+transitions = Array[ExtResource("11_jh76n")]([SubResource("Resource_32oas")])
+abilities = Array[ExtResource("2_melis")]([SubResource("Resource_lrbk5")])
+
+[sub_resource type="Resource" id="Resource_xiblk"]
+script = ExtResource("13_03o27")
+
+[sub_resource type="Resource" id="Resource_m8sy8"]
+script = ExtResource("1_rtorx")
+dealer_id = &"pontiff"
+display_name = "EL PONTÍFICE"
+position = 4
+starting_chips = 350
+presentation_scene = ExtResource("12_a6b3l")
+visual_variant = 3
+accent = Color(0.6392157, 0.58431375, 0.7647059, 1)
+rules = SubResource("Resource_xiblk")
+special_conditions = PackedStringArray()
+encounter_definition = SubResource("Resource_iyi22")
+appearance_id = &"pontiff"
+personality = "Su campana iguala todas las fortunas al comenzar."
+
+[resource]
+script = ExtResource("18_odb27")
+casino_id = &"casino_04"
+display_name = "THE BLACK CHAPEL"
+starting_chips = 180
+maximum_bet = 60
+dealers = Array[ExtResource("1_rtorx")]([SubResource("Resource_ivevx"), SubResource("Resource_m6dlv"), SubResource("Resource_qe4q6"), SubResource("Resource_m8sy8")])
+content_id = &"casino04_h11"
+first_clear_credits = 200
+completion_flag = &"black_chapel_cleared"
+environment_id = &"black_chapel"
+dialogue_path = "res://resources/world_expansion/dialogues.json"
+audio_path = "res://resources/world_expansion/audio_events.json"

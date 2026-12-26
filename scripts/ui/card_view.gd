@@ -17,6 +17,8 @@ func set_card(value: PlayingCard, hidden_face: bool) -> void:
 
 
 func _draw() -> void:
+	if size.x < 8.0 or size.y < 8.0:
+		return
 	if card == null and not face_down:
 		return
 	var scale_factor: float = size.x / 170.0

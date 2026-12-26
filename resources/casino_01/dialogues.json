@@ -1,0 +1,442 @@
+{
+  "orderly": {
+    "es": {
+      "intro": [
+        "Nombre y apuesta. El resto es procedimiento."
+      ],
+      "hand": [
+        "Mantenga las manos sobre la mesa.",
+        "Siguiente procedimiento."
+      ],
+      "win": [
+        "Resultado anómalo. Lo registraré.",
+        "Otra desviación del protocolo."
+      ],
+      "lose": [
+        "El procedimiento funciona.",
+        "La casa conserva la muestra."
+      ],
+      "push": [
+        "Sin cambios en el expediente.",
+        "Repetiremos la medición."
+      ],
+      "blackjack": [
+        "Veintiuno. Excepción documentada."
+      ],
+      "pressure": [
+        "Su pulso está alterando mi protocolo."
+      ],
+      "phase": [
+        "Activando protocolo de emergencia."
+      ],
+      "ability": [
+        "Observación clínica registrada."
+      ],
+      "offer": [
+        "Queda una última reserva. Lea las condiciones."
+      ],
+      "organ": [
+        "¿Autoriza el riesgo sobre ese órgano?"
+      ],
+      "decisive": [
+        "Procedimiento especial. Su consentimiento primero."
+      ],
+      "defeated": [
+        "Reserva agotada. Puede pasar."
+      ],
+      "player_defeat": [
+        "El expediente queda cerrado."
+      ],
+      "extraction": [
+        "Alta voluntaria. Conserve el recibo."
+      ],
+      "final": [
+        "Procedimiento terminado."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Name and wager. The rest is procedure."
+      ],
+      "hand": [
+        "Keep your hands on the table.",
+        "Next procedure."
+      ],
+      "win": [
+        "An anomalous result. Noted.",
+        "Another deviation from protocol."
+      ],
+      "lose": [
+        "The procedure works.",
+        "The house retains the sample."
+      ],
+      "push": [
+        "No change to the record.",
+        "We will repeat the measurement."
+      ],
+      "blackjack": [
+        "Twenty-one. Exception documented."
+      ],
+      "pressure": [
+        "Your pulse is disrupting my protocol."
+      ],
+      "phase": [
+        "Activating emergency protocol."
+      ],
+      "ability": [
+        "Clinical observation recorded."
+      ],
+      "offer": [
+        "One reserve remains. Read the terms."
+      ],
+      "organ": [
+        "Do you consent to risking that organ?"
+      ],
+      "decisive": [
+        "Special procedure. Your consent first."
+      ],
+      "defeated": [
+        "Reserve exhausted. You may proceed."
+      ],
+      "player_defeat": [
+        "The file is closed."
+      ],
+      "extraction": [
+        "Voluntary discharge. Keep the receipt."
+      ],
+      "final": [
+        "Procedure complete."
+      ]
+    }
+  },
+  "collector": {
+    "es": {
+      "intro": [
+        "Aquí todo tiene un precio. Incluso tus dudas."
+      ],
+      "hand": [
+        "La siguiente cuota no espera.",
+        "Mira bien el importe."
+      ],
+      "win": [
+        "Tu deuda acaba de ponerse interesante.",
+        "Todavía sé contar."
+      ],
+      "lose": [
+        "Un pago puntual. Me conmueve.",
+        "La casa agradece tu contribución."
+      ],
+      "push": [
+        "No has pagado ni una cuota.",
+        "Seguimos en el mismo escalón."
+      ],
+      "blackjack": [
+        "Qué irritante puntualidad."
+      ],
+      "pressure": [
+        "Me estás obligando a revisar las condiciones."
+      ],
+      "phase": [
+        "La cortesía se ha terminado."
+      ],
+      "ability": [
+        "Recargo anunciado. Las cuotas futuras suben."
+      ],
+      "offer": [
+        "No firmes nada que no hayas leído."
+      ],
+      "organ": [
+        "Una garantía voluntaria. No cancela la deuda."
+      ],
+      "decisive": [
+        "Una firma más. Y otra apuesta."
+      ],
+      "defeated": [
+        "La cuenta está saldada. Fuera."
+      ],
+      "player_defeat": [
+        "Has agotado tu crédito con la casa."
+      ],
+      "extraction": [
+        "Te vas con algo. No es habitual."
+      ],
+      "final": [
+        "Deuda cerrada."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Everything has a price here. Even hesitation."
+      ],
+      "hand": [
+        "The next payment will not wait.",
+        "Read the amount carefully."
+      ],
+      "win": [
+        "Your debt just became interesting.",
+        "I can still count."
+      ],
+      "lose": [
+        "A timely payment. Touching.",
+        "The house appreciates your contribution."
+      ],
+      "push": [
+        "Not one instalment paid.",
+        "Still on the same step."
+      ],
+      "blackjack": [
+        "Such irritating punctuality."
+      ],
+      "pressure": [
+        "You are forcing me to review the terms."
+      ],
+      "phase": [
+        "Courtesy has expired."
+      ],
+      "ability": [
+        "Surcharge announced. Future instalments increase."
+      ],
+      "offer": [
+        "Never sign what you have not read."
+      ],
+      "organ": [
+        "Voluntary collateral. It does not clear your debt."
+      ],
+      "decisive": [
+        "One more signature. One more wager."
+      ],
+      "defeated": [
+        "Account settled. Get out."
+      ],
+      "player_defeat": [
+        "Your credit with the house is exhausted."
+      ],
+      "extraction": [
+        "Leaving with something. Unusual."
+      ],
+      "final": [
+        "Debt closed."
+      ]
+    }
+  },
+  "butcher": {
+    "es": {
+      "intro": [
+        "He limpiado la mesa. Las herramientas, no."
+      ],
+      "hand": [
+        "¡Cartas! No tengo toda la noche.",
+        "No mires las herramientas. Mira tu mano."
+      ],
+      "win": [
+        "No celebres todavía.",
+        "Eso ha dolido más de lo previsto."
+      ],
+      "lose": [
+        "Otra pieza para mi contabilidad.",
+        "Las cartas también cortan."
+      ],
+      "push": [
+        "Nada se desprende con un empate.",
+        "Otra vez. La pieza sigue aquí."
+      ],
+      "blackjack": [
+        "Un corte limpio. Demasiado limpio."
+      ],
+      "pressure": [
+        "¡Deja de mirar mi pulso!"
+      ],
+      "phase": [
+        "Mi soporte está fallando."
+      ],
+      "ability": [
+        "El sistema auxiliar me mantiene en pie."
+      ],
+      "offer": [
+        "Esa pieza no sale sola. Acepta la decisiva."
+      ],
+      "organ": [
+        "Las piezas que arriesgas sí son tuyas."
+      ],
+      "decisive": [
+        "Gana y extrae. Pierde y podrás reintentarlo."
+      ],
+      "defeated": [
+        "No queda nada que sostenga esto."
+      ],
+      "player_defeat": [
+        "El procedimiento termina aquí."
+      ],
+      "extraction": [
+        "Vete antes de que cambie de humor."
+      ],
+      "final": [
+        "Instrumental detenido."
+      ]
+    },
+    "en": {
+      "intro": [
+        "I cleaned the table. Not the tools."
+      ],
+      "hand": [
+        "Cards! I do not have all night.",
+        "Watch your hand, not the tools."
+      ],
+      "win": [
+        "Do not celebrate yet.",
+        "That hurt more than expected."
+      ],
+      "lose": [
+        "Another entry for my ledger.",
+        "Cards cut too."
+      ],
+      "push": [
+        "A tie removes nothing.",
+        "Again. The part stays here."
+      ],
+      "blackjack": [
+        "A clean cut. Too clean."
+      ],
+      "pressure": [
+        "Stop watching my pulse!"
+      ],
+      "phase": [
+        "My support is failing."
+      ],
+      "ability": [
+        "The auxiliary system keeps me standing."
+      ],
+      "offer": [
+        "That part will not remove itself. Accept the decisive hand."
+      ],
+      "organ": [
+        "The organs you risk really are yours."
+      ],
+      "decisive": [
+        "Win and remove it. Lose and try again."
+      ],
+      "defeated": [
+        "Nothing left to hold this together."
+      ],
+      "player_defeat": [
+        "The procedure ends here."
+      ],
+      "extraction": [
+        "Leave before my mood changes."
+      ],
+      "final": [
+        "Instruments stopped."
+      ]
+    }
+  },
+  "surgeon": {
+    "es": {
+      "intro": [
+        "No eres un cliente. Eres mi último paciente."
+      ],
+      "hand": [
+        "Respira. Todavía puedes decidir.",
+        "El diagnóstico continúa."
+      ],
+      "win": [
+        "Una resistencia admirable.",
+        "Tu pulso aún es firme."
+      ],
+      "lose": [
+        "El cuerpo siempre cede.",
+        "Una complicación previsible."
+      ],
+      "push": [
+        "No hay extracción. Repetiremos.",
+        "El ojo sigue siendo tuyo. Por ahora."
+      ],
+      "blackjack": [
+        "Una respuesta perfecta del paciente."
+      ],
+      "pressure": [
+        "No confundas mi pulso con miedo."
+      ],
+      "phase": [
+        "La intervención ha comenzado."
+      ],
+      "ability": [
+        "He preparado la extracción. Tú decides cuándo."
+      ],
+      "offer": [
+        "Lee las consecuencias. No habrá otra explicación."
+      ],
+      "organ": [
+        "Ese ojo. Esa unidad. Nada de sustituciones."
+      ],
+      "decisive": [
+        "Gana y consérvalo. Pierde y termina aquí."
+      ],
+      "defeated": [
+        "Has conservado más de lo que esperaba."
+      ],
+      "player_defeat": [
+        "Paciente dado de baja."
+      ],
+      "extraction": [
+        "Una salida prudente. Mientras exista."
+      ],
+      "final": [
+        "THE OPERATING ROOM · CASINO SUPERADO"
+      ]
+    },
+    "en": {
+      "intro": [
+        "You are not a customer. You are my final patient."
+      ],
+      "hand": [
+        "Breathe. You can still choose.",
+        "The diagnosis continues."
+      ],
+      "win": [
+        "Admirable resistance.",
+        "Your pulse remains steady."
+      ],
+      "lose": [
+        "The body always yields.",
+        "A predictable complication."
+      ],
+      "push": [
+        "No extraction. We repeat.",
+        "The eye is still yours. For now."
+      ],
+      "blackjack": [
+        "A perfect response from the patient."
+      ],
+      "pressure": [
+        "Do not mistake my pulse for fear."
+      ],
+      "phase": [
+        "The intervention has begun."
+      ],
+      "ability": [
+        "Extraction prepared. You decide when."
+      ],
+      "offer": [
+        "Read the consequences. I will not explain twice."
+      ],
+      "organ": [
+        "That eye. That very unit. No substitutions."
+      ],
+      "decisive": [
+        "Win and keep it. Lose and it ends here."
+      ],
+      "defeated": [
+        "You retained more than I expected."
+      ],
+      "player_defeat": [
+        "Patient discharged from the record."
+      ],
+      "extraction": [
+        "A prudent exit. While it remains."
+      ],
+      "final": [
+        "THE OPERATING ROOM · CASINO CLEARED"
+      ]
+    }
+  }
+}

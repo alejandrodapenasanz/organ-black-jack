@@ -1,0 +1,18 @@
+{
+  "intro": "res://assets/audio/casino_01/phase.wav",
+  "hand": "res://assets/audio/casino_01/offer.wav",
+  "win": "res://assets/audio/casino_01/win.wav",
+  "lose": "res://assets/audio/casino_01/loss.wav",
+  "push": "res://assets/audio/casino_01/offer.wav",
+  "blackjack": "res://assets/audio/casino_01/win.wav",
+  "pressure": "res://assets/audio/casino_01/pressure.wav",
+  "phase": "res://assets/audio/casino_01/phase.wav",
+  "ability": "res://assets/audio/casino_01/phase.wav",
+  "offer": "res://assets/audio/casino_01/offer.wav",
+  "organ": "res://assets/audio/casino_01/pressure.wav",
+  "decisive": "res://assets/audio/casino_01/phase.wav",
+  "defeated": "res://assets/audio/casino_01/extraction.wav",
+  "player_defeat": "res://assets/audio/casino_01/loss.wav",
+  "extraction": "res://assets/audio/casino_01/extraction.wav",
+  "final": "res://assets/audio/casino_01/extraction.wav"
+}

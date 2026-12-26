@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/casino_review.gd" id="1"]
+
+[node name="WorldExpansionReview" type="Node"]
+script = ExtResource("1")
+casino_number = 2
+review_directory = "res://.godot/h11-review"

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/table_ui.gd" id="1_ui"]
 [ext_resource type="Script" path="res://scripts/ui/hand_view.gd" id="2_hand"]
+[ext_resource type="PackedScene" path="res://scenes/organ_panel.tscn" id="3_organ"]
 
 [node name="TableUI" type="Control"]
 layout_mode = 3
@@ -40,16 +41,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 52
+theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 42
+theme_override_constants/margin_bottom = 24
 
 [node name="Layout" type="VBoxContainer" parent="ContentMargin"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 12
 
 [node name="Header" type="HBoxContainer" parent="ContentMargin/Layout"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 118)
 layout_mode = 2
 theme_override_constants/separation = 24
 
@@ -151,7 +152,7 @@ mouse_filter = 2
 script = ExtResource("2_hand")
 
 [node name="StatusLayout" type="VBoxContainer" parent="ContentMargin/Layout"]
-custom_minimum_size = Vector2(0, 124)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
@@ -199,7 +200,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="BetPanel" type="PanelContainer" parent="ContentMargin/Layout"]
-custom_minimum_size = Vector2(0, 240)
+custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
 
 [node name="BetLayout" type="VBoxContainer" parent="ContentMargin/Layout/BetPanel"]
@@ -304,15 +305,28 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "PLANTARSE"
 
+[node name="OrganPanel" parent="ContentMargin/Layout" instance=ExtResource("3_organ")]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="FooterRow" type="HBoxContainer" parent="ContentMargin/Layout"]
 layout_mode = 2
 
-[node name="Footer" type="Label" parent="ContentMargin/Layout/FooterRow"]
+[node name="InventoryAction" type="Button" parent="ContentMargin/Layout/FooterRow"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 21
-text = "UNA MESA. TU SUERTE."
+text = "INVENTARIO"
+
+[node name="DevelopmentEncounter" type="Button" parent="ContentMargin/Layout/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "DEV · SIGUIENTE CRUPIER"
+tooltip_text = "Desarrollo: simula otro crupier. Solo libera cooldowns; nunca recupera órganos perdidos."
 
 [node name="DeckInfo" type="Label" parent="ContentMargin/Layout/FooterRow"]
 unique_name_in_owner = true
@@ -392,3 +406,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 144)
 layout_mode = 2
 text = "NUEVA PARTIDA"
+
+[node name="GameOverInventory" type="Button" parent="GameOver/Center/Panel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+text = "INVENTARIO"

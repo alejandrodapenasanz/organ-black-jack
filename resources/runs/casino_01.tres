@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="RunCasinoConfig" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/runs/run_casino_config.gd" id="config"]
+[ext_resource type="Script" path="res://scripts/runs/run_dealer_definition.gd" id="dealer"]
+[ext_resource type="Resource" path="res://resources/runs/standard_s17.tres" id="rules"]
+[ext_resource type="PackedScene" path="res://scenes/visual/dealer.tscn" id="visual"]
+
+[sub_resource type="Resource" id="Dealer1"]
+script = ExtResource("dealer")
+dealer_id = &"surgeon_01"
+display_name = "CIRUJANO I"
+position = 1
+starting_chips = 40
+presentation_scene = ExtResource("visual")
+visual_variant = 0
+accent = Color(0.53, 0.73, 0.56, 1)
+rules = ExtResource("rules")
+
+[sub_resource type="Resource" id="Dealer2"]
+script = ExtResource("dealer")
+dealer_id = &"surgeon_02"
+display_name = "CIRUJANO II"
+position = 2
+starting_chips = 60
+presentation_scene = ExtResource("visual")
+visual_variant = 1
+accent = Color(0.43, 0.66, 0.80, 1)
+rules = ExtResource("rules")
+
+[sub_resource type="Resource" id="Dealer3"]
+script = ExtResource("dealer")
+dealer_id = &"surgeon_03"
+display_name = "CIRUJANO III"
+position = 3
+starting_chips = 100
+presentation_scene = ExtResource("visual")
+visual_variant = 2
+accent = Color(0.79, 0.57, 0.31, 1)
+rules = ExtResource("rules")
+
+[sub_resource type="Resource" id="Dealer4"]
+script = ExtResource("dealer")
+dealer_id = &"surgeon_boss"
+display_name = "CIRUJANO JEFE"
+position = 4
+starting_chips = 150
+presentation_scene = ExtResource("visual")
+visual_variant = 3
+accent = Color(0.78, 0.30, 0.28, 1)
+rules = ExtResource("rules")
+
+[resource]
+script = ExtResource("config")
+casino_id = &"casino_01"
+display_name = "THE OPERATING ROOM"
+provisional_balance = true
+starting_chips = 100
+minimum_bet = 10
+maximum_bet = 40
+bet_step = 2
+credit_numerator = 1
+chip_denominator = 2
+risk_probability = 0.25
+dealers = Array[ExtResource("dealer")]([SubResource("Dealer1"), SubResource("Dealer2"), SubResource("Dealer3"), SubResource("Dealer4")])

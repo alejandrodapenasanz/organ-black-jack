@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RunBlackjackRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/runs/run_blackjack_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rules_id = &"standard_s17"
+stand_total = 17
+stands_soft_17 = true
+natural_numerator = 3
+natural_denominator = 2

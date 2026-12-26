@@ -47,6 +47,9 @@ func _check_round(scenario: Dictionary) -> void:
 	var scene: PackedScene = load("res://casino_table.tscn")
 	var table := scene.instantiate()
 	var controller: GameController = table.get_node("GameController")
+	controller.runs_enabled = false # Preserve this pre-H6 fixture.
+	controller.development_controls = true
+	controller.persistence_enabled = false
 	var ui: TableUI = table.get_node("Interface/TableUI")
 	controller.engine = engine
 	controller.deal_delay = 0.03
@@ -196,7 +199,7 @@ func _spam(controller: GameController) -> void:
 
 
 func _check_bounds(ui: TableUI) -> void:
-	for path: String in ["%Status", "%NetChange", "%Balance", "%Footer", "%BetValue"]:
+	for path: String in ["%Status", "%NetChange", "%Balance", "%InventoryAction", "%BetValue"]:
 		var control: Control = ui.get_node(path)
 		_expect(ui.get_global_rect().encloses(control.get_global_rect()), "%s inside viewport" % path)
 

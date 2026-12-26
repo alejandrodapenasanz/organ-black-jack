@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_hub.gd" id="hub"]
+
+[node name="WorldHub" type="Node"]
+script = ExtResource("hub")

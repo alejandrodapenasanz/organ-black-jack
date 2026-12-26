@@ -1,0 +1,1238 @@
+{
+  "timekeeper": {
+    "es": {
+      "intro": [
+        "Fichas de entrada. Tres cuotas. Luego hablamos de tu salida."
+      ],
+      "hand": [
+        "El turno sigue abierto."
+      ],
+      "win": [
+        "Anoto tu ventaja en el turno."
+      ],
+      "lose": [
+        "El turno conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi turno."
+      ],
+      "phase": [
+        "Una nueva cláusula del turno queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi turno. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "El turno termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Este turno ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Clock in. Three payments. Then we discuss your exit."
+      ],
+      "hand": [
+        "The shift is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the shift."
+      ],
+      "lose": [
+        "The shift keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my shift too."
+      ],
+      "phase": [
+        "Another clause of the shift is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my shift. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The shift ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This shift now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "notary": {
+    "es": {
+      "intro": [
+        "La libertad tiene precio. Las fichas de esta mesa bastan."
+      ],
+      "hand": [
+        "El contrato sigue abierto."
+      ],
+      "win": [
+        "Anoto tu ventaja en el contrato."
+      ],
+      "lose": [
+        "El contrato conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi contrato."
+      ],
+      "phase": [
+        "Una nueva cláusula del contrato queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi contrato. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "El contrato termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Este contrato ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Freedom has a price. Chips from this table will do."
+      ],
+      "hand": [
+        "The contract is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the contract."
+      ],
+      "lose": [
+        "The contract keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my contract too."
+      ],
+      "phase": [
+        "Another clause of the contract is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my contract. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The contract ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This contract now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "foreman": {
+    "es": {
+      "intro": [
+        "Mi caja abre el siguiente turno. Vacíala."
+      ],
+      "hand": [
+        "La caja sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la caja."
+      ],
+      "lose": [
+        "La caja conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi caja."
+      ],
+      "phase": [
+        "Una nueva cláusula de la caja queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi caja. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La caja termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta caja ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "My till opens the next shift. Empty it."
+      ],
+      "hand": [
+        "The till is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the till."
+      ],
+      "lose": [
+        "The till keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my till too."
+      ],
+      "phase": [
+        "Another clause of the till is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my till. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The till ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This till now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "auditor": {
+    "es": {
+      "intro": [
+        "Diez manos. El balance se cierra contigo dentro."
+      ],
+      "hand": [
+        "El balance sigue abierto."
+      ],
+      "win": [
+        "Anoto tu ventaja en el balance."
+      ],
+      "lose": [
+        "El balance conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi balance."
+      ],
+      "phase": [
+        "Una nueva cláusula del balance queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi balance. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "El balance termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Este balance ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Ten hands. The books close with you inside."
+      ],
+      "hand": [
+        "The ledger is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the ledger."
+      ],
+      "lose": [
+        "The ledger keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my ledger too."
+      ],
+      "phase": [
+        "Another clause of the ledger is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my ledger. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The ledger ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This ledger now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "cold_keeper": {
+    "es": {
+      "intro": [
+        "Primero la bomba. Después el sellado. Todo tiene un orden."
+      ],
+      "hand": [
+        "La cámara sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la cámara."
+      ],
+      "lose": [
+        "La cámara conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi cámara."
+      ],
+      "phase": [
+        "Una nueva cláusula de la cámara queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi cámara. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La cámara termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta cámara ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "First the pump. Then the seal. Everything has an order."
+      ],
+      "hand": [
+        "The chamber is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the chamber."
+      ],
+      "lose": [
+        "The chamber keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my chamber too."
+      ],
+      "phase": [
+        "Another clause of the chamber is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my chamber. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The chamber ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This chamber now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "appraiser": {
+    "es": {
+      "intro": [
+        "No necesito otro ojo. Necesito saber cuánto valoras el tuyo."
+      ],
+      "hand": [
+        "La tasación sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la tasación."
+      ],
+      "lose": [
+        "La tasación conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi tasación."
+      ],
+      "phase": [
+        "Una nueva cláusula de la tasación queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi tasación. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La tasación termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta tasación ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "I do not need another eye. I need to know how much you value yours."
+      ],
+      "hand": [
+        "The appraisal is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the appraisal."
+      ],
+      "lose": [
+        "The appraisal keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my appraisal too."
+      ],
+      "phase": [
+        "Another clause of the appraisal is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my appraisal. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The appraisal ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This appraisal now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "broker": {
+    "es": {
+      "intro": [
+        "Tres cuotas. Cada una tiene su recibo."
+      ],
+      "hand": [
+        "La cuota sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la cuota."
+      ],
+      "lose": [
+        "La cuota conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi cuota."
+      ],
+      "phase": [
+        "Una nueva cláusula de la cuota queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi cuota. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La cuota termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta cuota ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Three installments. Each comes with a receipt."
+      ],
+      "hand": [
+        "The installment is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the installment."
+      ],
+      "lose": [
+        "The installment keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my installment too."
+      ],
+      "phase": [
+        "Another clause of the installment is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my installment. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The installment ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This installment now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "curator": {
+    "es": {
+      "intro": [
+        "Nada sale de esta cámara hasta que mi reserva quede vacía."
+      ],
+      "hand": [
+        "La reserva sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la reserva."
+      ],
+      "lose": [
+        "La reserva conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi reserva."
+      ],
+      "phase": [
+        "Una nueva cláusula de la reserva queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi reserva. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La reserva termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta reserva ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Nothing leaves this chamber until my reserve is empty."
+      ],
+      "hand": [
+        "The reserve is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the reserve."
+      ],
+      "lose": [
+        "The reserve keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my reserve too."
+      ],
+      "phase": [
+        "Another clause of the reserve is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my reserve. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The reserve ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This reserve now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "sexton": {
+    "es": {
+      "intro": [
+        "Ocho manos para que la puerta escuche tu nombre."
+      ],
+      "hand": [
+        "La plegaria sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la plegaria."
+      ],
+      "lose": [
+        "La plegaria conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi plegaria."
+      ],
+      "phase": [
+        "Una nueva cláusula de la plegaria queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi plegaria. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La plegaria termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta plegaria ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Eight hands for the door to hear your name."
+      ],
+      "hand": [
+        "The prayer is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the prayer."
+      ],
+      "lose": [
+        "The prayer keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my prayer too."
+      ],
+      "phase": [
+        "Another clause of the prayer is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my prayer. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The prayer ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This prayer now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "confessor": {
+    "es": {
+      "intro": [
+        "Tras tres manos, tu ojo será el testimonio."
+      ],
+      "hand": [
+        "El testimonio sigue abierto."
+      ],
+      "win": [
+        "Anoto tu ventaja en el testimonio."
+      ],
+      "lose": [
+        "El testimonio conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi testimonio."
+      ],
+      "phase": [
+        "Una nueva cláusula del testimonio queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi testimonio. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "El testimonio termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Este testimonio ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "After three hands, your eye will be the testimony."
+      ],
+      "hand": [
+        "The testimony is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the testimony."
+      ],
+      "lose": [
+        "The testimony keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my testimony too."
+      ],
+      "phase": [
+        "Another clause of the testimony is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my testimony. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The testimony ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This testimony now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "reliquary": {
+    "es": {
+      "intro": [
+        "Tres reliquias sostienen este cuerpo. Desconéctalas en orden."
+      ],
+      "hand": [
+        "La reliquia sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la reliquia."
+      ],
+      "lose": [
+        "La reliquia conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi reliquia."
+      ],
+      "phase": [
+        "Una nueva cláusula de la reliquia queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi reliquia. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La reliquia termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta reliquia ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "Three relics sustain this body. Disconnect them in order."
+      ],
+      "hand": [
+        "The relic is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the relic."
+      ],
+      "lose": [
+        "The relic keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my relic too."
+      ],
+      "phase": [
+        "Another clause of the relic is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my relic. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The relic ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This relic now knows your name."
+      ]
+    },
+    "ca": {}
+  },
+  "pontiff": {
+    "es": {
+      "intro": [
+        "Empezamos iguales. Sesenta segundos decidirán quién permanece."
+      ],
+      "hand": [
+        "La campana sigue abierta."
+      ],
+      "win": [
+        "Anoto tu ventaja en la campana."
+      ],
+      "lose": [
+        "La campana conserva esta mano."
+      ],
+      "push": [
+        "Empate. Lee el objetivo antes de continuar."
+      ],
+      "blackjack": [
+        "Veintiuno. El recibo conserva su valor."
+      ],
+      "pressure": [
+        "La presión también alcanza mi campana."
+      ],
+      "phase": [
+        "Una nueva cláusula de la campana queda expuesta."
+      ],
+      "ability": [
+        "El aviso explica lo que cambia."
+      ],
+      "offer": [
+        "Lee los términos. La decisión sigue siendo tuya."
+      ],
+      "decisive": [
+        "La oferta aceptada espera una mano."
+      ],
+      "organ": [
+        "Esa pieza tiene dueño. Ahora tiene riesgo."
+      ],
+      "defeated": [
+        "Has cerrado mi campana. Conserva el recibo."
+      ],
+      "player_defeat": [
+        "La campana termina aquí para ti."
+      ],
+      "extraction": [
+        "Te llevas lo confirmado. Lo perdido queda atrás."
+      ],
+      "final": [
+        "Esta campana ya conoce tu nombre."
+      ]
+    },
+    "en": {
+      "intro": [
+        "We begin as equals. Sixty seconds decide who remains."
+      ],
+      "hand": [
+        "The bell is still open."
+      ],
+      "win": [
+        "Your advantage is recorded in the bell."
+      ],
+      "lose": [
+        "The bell keeps this hand."
+      ],
+      "push": [
+        "A tie. Read the objective before continuing."
+      ],
+      "blackjack": [
+        "Twenty-one. The receipt keeps its value."
+      ],
+      "pressure": [
+        "Pressure reaches my bell too."
+      ],
+      "phase": [
+        "Another clause of the bell is exposed."
+      ],
+      "ability": [
+        "The notice explains what changes."
+      ],
+      "offer": [
+        "Read the terms. The decision is still yours."
+      ],
+      "decisive": [
+        "The accepted offer awaits a hand."
+      ],
+      "organ": [
+        "That piece has an owner. Now it carries risk."
+      ],
+      "defeated": [
+        "You closed my bell. Keep the receipt."
+      ],
+      "player_defeat": [
+        "The bell ends here for you."
+      ],
+      "extraction": [
+        "You take what was settled. What was lost stays behind."
+      ],
+      "final": [
+        "This bell now knows your name."
+      ]
+    },
+    "ca": {}
+  }
+}

@@ -11,3 +11,6 @@
 
 [node name="GameController" type="Node" parent="."]
 script = ExtResource("2_controller")
+persistence_enabled = true
+runs_enabled = true
+development_controls = false
