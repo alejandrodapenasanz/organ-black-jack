@@ -48,7 +48,7 @@ func _run() -> void:
 	expect(c.request_encounter_pressure(40),"Pressure command accepted")
 	expect(e.pressure.value==40 and e.pressure.fired==[30],"Threshold reached")
 	var hud: EncounterHUD = review.hub.table_ui.encounter_hud
-	expect(hud.visible and hud.pressure_row.visible and "40" in hud.pressure_label.text,"HUD follows actual pressure")
+	expect(hud.visible and not hud.pressure_row.visible,"Pressure stays internal in the HUD")
 	await idle()
 	await capture("pressure-450")
 	root.size = Vector2i(390,844)

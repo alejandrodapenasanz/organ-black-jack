@@ -765,3 +765,19 @@ ACCEPTED,2026-11-11. ?Apruebo APP-040: paridad de ojo?. Aprueba la propuesta com
 - **Límites:** no cierre de hitos, cambios de gameplay, publicación en tiendas, firma de builds, licencia nueva ni automatizaciones. V2 se preserva como trabajo en curso; H12 mantiene los requisitos móviles pendientes.
 
 **Ejecución D-091, 2026-12-26:** IMPLEMENTED/VERIFIED, INF-T01 DONE. Repositorio público creado, origin/master configurados, instantánea48c4b2c subida y724archivos/204UID cotejados con el árbol remoto; historial inicial preservado. Godot4.7.2 importa la copia sin caché y24130comprobaciones headless pasan, V-100. No acredita cierre de V2/H12 ni entrega móvil.
+
+## D-092 — V3: terror con vida y órganos
+
+ACCEPTED 2026-12-26 por encargo del propietario: vida con pérdida por uso y por órgano apostado perdido (valores elegidos por el agente por indicación expresa), órganos cerebro/ojo/pulmón/corazón/mano, barra inferior estilo cartas con corazón de vida, estilo terror, contador de tensión eliminado de la interfaz (solo interno), botín del rival vendible en la tienda para reponer o mejorar (cibernético, abisal). Poderes de cada órgano, rivales y precios propuestos por el agente, PROVISIONALES, pendientes de revisión. Implementado como modo nuevo sobre el núcleo existente; el modo clásico se conserva sin borrarse.
+
+## D-093 — V3: duelo 1v1 de 21 en lugar de banca
+
+ACCEPTED 2026-12-26: el propietario elige la opción A («a») entre A) duelo de 21 con carta secreta, B) mantener banca y C) dos jugadores contra banca común. Sustituye la banca S17 de D-092. Vida del rival (100), IA y parámetros por rival propuestos por el agente, PROVISIONALES. También a petición del propietario: escenario 3D a pantalla completa.
+
+## D-094 — V3: arenas compradas con dinero y tienda por arena
+
+ACCEPTED 2026-12-28 por encargo del propietario: menú principal como edificios estilo arenas de Clash Royale, cambiar de arena cuesta dinero (obtenido vendiendo órganos), tienda con distintos tipos de órganos desbloqueados por arena, fuente Home Video de ALABARDA_CYBERPUNK_H1. Precios de arena, catálogo, pasivas y composición de rivales propuestos por el agente, PROVISIONALES. Sustituye el desbloqueo por victoria de D-092 y las tres calidades por cuatro familias.
+
+## D-095 — V3: partida arcade, el órgano apostado es el poder
+
+ACCEPTED 2026-12-29 por encargo del propietario («demasiado confuso, quiero hacerlo más arcade»): elegir órgano → reparto → ganar o perder la mano; si ganas, tu órgano vuelve a tu cuerpo y el del rival va a tu inventario (vender o implantar); si pierdes no recuperas nada. El propietario acepta la tabla de poderes propuesta («si»): el órgano apostado da su poder esa mano (ojo ve cartas, cerebro ve la carta secreta, mano cambia cartas, pulmón salva de pasarse, corazón todo o nada) y la familia sube su nivel. Mantiene la vida («así se ve más claro»): −25 por órgano perdido. Al terminar, VICTORIA o DERROTA con todo lo ganado y la experiencia en animaciones muy vistosas. Sustituye el coste de vida por uso de D-092. Valores de experiencia, niveles y créditos por nivel, conservar el botín también en la derrota y la rendición propuestos por el agente, PROVISIONALES.

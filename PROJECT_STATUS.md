@@ -2,6 +2,10 @@
 
 Última actualización: **2026-12-26, Europe/Madrid**. Fuente: inspección del proyecto y ejecuciones actuales, no solo el historial del chat.
 
+## Trabajo activo V3 — terror con vida y órganos
+
+**READY_FOR_REVIEW**, 2026-12-29, D-092–D-095. V3-T01–T06 VERIFIED, pendientes de aceptación del propietario. Última unidad: V3-T06 partida arcade (órgano apostado = poder, experiencia, pantalla final animada, implantar desde la nevera). Escena principal `horror_game.tscn`; modo clásico conservado en `world_hub.tscn`. Evidencia V-101 en [HORROR_ORGANS](docs/v3/HORROR_ORGANS.md). NEXT_ACTION: el propietario prueba con F5 y aprueba o pide ajustes de poderes, experiencia o animaciones. INTERRUPTED_WORK: ninguno. Sin commit.
+
 ## Última tarea completada INF-T01 — Subida a GitHub
 
 **DONE**, 2026-12-26, por encargo «Sube este juego a mi perfil de github», D-091/APP-041. Repositorio público: [alejandrodapenasanz/organ-black-jack](https://github.com/alejandrodapenasanz/organ-black-jack). `origin` configurado, `master` sigue `origin/master`. Instantánea de código publicada: `48c4b2cb5019589c5b78638f3f4c90d5db3d4793`, conservando el ancestro `ab6689274ce94fdee742afd769fba91e12f262f4`. Hash local/remoto y los724archivos/204UID coinciden íntegramente; sin cachés/credenciales detectadas ni cambios de gameplay. El registro de cierre se guarda después como actualización documental, sin reescribir la instantánea. Revisión e importación sin caché y tres suites:24130comprobaciones/0fallos, V-100. [Evidencia y comandos](docs/GITHUB_UPLOAD.md). No cierra V2/H12. Las restricciones de commit/remoto de los apartados históricos quedan ampliadas exclusivamente para INF-T01 por este encargo.

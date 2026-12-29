@@ -1,5 +1,21 @@
 # Historial de cambios significativos
 
+## 2026-12-29 — V3: partida arcade, experiencia y pantalla final
+
+D-095. El órgano apostado da su poder durante la mano (MIRADA, LECTURA, TRUCO, SEGUNDO ALIENTO, TODO O NADA; nivel 1–3 por familia) y el rival hace lo mismo; ya no hay usos con coste de vida. Al ganar tu órgano vuelve y el del rival vuela al BOTÍN; al perder te lo arrancan (−25 vida). Victoria/derrota/rendición conservan el botín; experiencia y niveles con créditos. Nueva pantalla final animada (golpe de título, rayos, órganos con partículas, contador de créditos, barra de experiencia y subida de nivel). Inventario: IMPLANTAR o VENDER. Guardado v3. Pruebas 78 + 46 sin fallos.
+
+## 2026-12-28 — V3: arenas, tienda por arena y fuente Home Video
+
+D-094. Menú principal como carrusel de 4 arenas/edificios (Quirófano, Fábrica de Deudas, Mercado Rojo, Capilla Negra) que se compran en orden con créditos (0/150/400/900); 16 rivales reutilizando los crupieres de los 4 casinos. Tienda con catálogo de 20 órganos (orgánicos, cibernéticos, bestiales, abisales), cada familia desbloqueada por su arena, con pasivas de vida máxima, armadura y robo de vida. Guardado v2 con migración de v1. Fuente Home Video Regular (CC0) en toda la interfaz. 82+31 comprobaciones sin fallos.
+
+## 2026-12-26 — V3: duelo 1v1 y escenario a pantalla completa
+
+D-093: el rival deja de ser una banca con reglas fijas y pasa a ser un jugador. Duelo de 21 con una carta secreta por bando; el rival decide con información limitada, usa sus órganos pagando su vida (100) y puede morir desangrado. La sala 3D ocupa toda la pantalla. Turno del rival reproducido paso a paso sin desvelar resultados. 63+24 comprobaciones sin fallos.
+
+## 2026-12-26 — V3: terror con vida y órganos
+
+Nueva escena principal `horror_game.tscn` (D-092). Vida 100 por partida; cada mano apuestas un órgano (cerebro, ojo, pulmón, corazón, mano): perder la mano lo arranca y quita 25 de vida; usar su poder cuesta vida (8–15 orgánico, ½ cibernético, ¼ abisal). Cuatro rivales con órganos de calidad creciente; los órganos ganados se venden en el mercado negro para reponer o mejorar. Barra inferior estilo cartas con corazón de vida. Estilo terror (sala oscurecida, filtro, temblor). La presión/tensión pasa a ser solo interna, también en el HUD clásico (pruebas de presentación actualizadas). V-101: 57+24 comprobaciones nuevas y regresión relacionada sin fallos. [Diseño](docs/v3/HORROR_ORGANS.md).
+
 ## 2026-12-26 — INF-T01: subida pública a GitHub completada
 
 D-091/APP-041 autorizan conservar el historial y subir la instantánea actual a `alejandrodapenasanz/organ-black-jack`, público. INF-T01 DONE: origin/master configurados, instantánea48c4b2c publicada y los724archivos/204UID cotejados con GitHub. Incluye el trabajo V2 existente sin declararlo terminado. Revisión de archivos e historial sin coincidencias de los patrones de credenciales buscados; cachés/exportaciones excluidas. Importación Godot 4.7.2 desde copia sin caché y tres suites headless: 24130 comprobaciones/0 fallos, V-100. Se corrigen resúmenes desactualizados de aprobaciones V2 y su contador; no se modifica código, recursos ni reglas de juego. Publicación efectiva y hashes en [GITHUB_UPLOAD](docs/GITHUB_UPLOAD.md).

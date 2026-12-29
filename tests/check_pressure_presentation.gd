@@ -34,7 +34,7 @@ func _run() -> void:
 	c=review.controller;ui=review.hub.table_ui
 	await idle()
 	var e:=c.run.encounter
-	expect(ui.encounter_hud.visible and ui.encounter_hud.bar.visible and "DEV" not in ui.encounter_hud.pressure_label.text,"Universal pressure bar, normal player wording")
+	expect(ui.encounter_hud.visible and not ui.encounter_hud.bar.visible and not ui.encounter_hud.pressure_row.visible,"Pressure is internal: no visible counter")
 	expect(ui.encounter_hud.bar.marks.is_empty(),"No undiscovered threshold marks")
 	await capture("pressure-initial")
 	RunFixtures.prime(c.run,[10,10,10,7]);c._checkpoint()
@@ -45,7 +45,7 @@ func _run() -> void:
 	for i:int in range(800):
 		if ui.resolution_phase==TableUI.ResolutionPhase.RESULT: break
 		await process_frame
-	expect("+10" in ui.encounter_hud.pressure_label.text and e.pressure.value==10,"Actual hand delta during result")
+	expect(e.pressure.value==10 and not ui.encounter_hud.pressure_row.visible,"Hidden pressure still changes internally")
 	await capture("pressure-result")
 	for i:int in range(800):
 		if ui.encounter_notice.visible: break
@@ -54,7 +54,7 @@ func _run() -> void:
 	expect(ui.presentation.player_cards.is_empty() and ui.presentation.dealer_cards.is_empty(),"Cards cleared before special reaction")
 	await capture("pressure-notice")
 	await idle()
-	expect(e.queue.discovered==[10] and ui.encounter_hud.bar.marks==[10],"Visible reaction discovers one threshold value")
+	expect(e.queue.discovered==[10],"Reaction still discovers one threshold internally")
 	expect(c.engine.state==BlackjackEngine.State.BETTING and c.run.can_play() and c.engine.round_number==1,"Manual next deal only")
 	for size:Vector2i in [Vector2i(360,640),Vector2i(390,844),Vector2i(450,800),Vector2i(768,1024),Vector2i(1280,720)]:
 		root.size=size
@@ -64,8 +64,8 @@ func _run() -> void:
 		await capture("pressure-%dx%d" % [size.x,size.y])
 	ui.presentation.room.camera.set_reduced(true)
 	e.pressure.adjust(20,e.pressure.last_command+1);c._checkpoint()
-	expect(ui.encounter_hud.bar.displayed==e.pressure.value,"Reduced motion updates bar immediately")
-	expect(ui.encounter_hud.bar.marks==[10],"Unpresented second threshold remains hidden")
+	expect(not ui.encounter_hud.bar.visible,"Bar stays hidden with reduced motion")
+	expect(e.queue.discovered==[10],"Unpresented second threshold remains undiscovered")
 	root.size=Vector2i(450,800)
 	ui.encounter_notice.hold_seconds=.01
 	RunFixtures.prime(c.run,[12,12,8,8]);c._checkpoint()

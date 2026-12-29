@@ -33,3 +33,8 @@ Tres loops originales sintetizados en audio/world_expansion (PCM mono22050Hz/16b
 ## Branding H12
 
 `branding/organ_blackjack.svg`: vector original creado para este proyecto el2026-11-04 (as, ojo cibernético y pulso, paleta industrial existente). `tools/generate_release_icons.gd` rasteriza PNG1024 opaco y capas adaptativas432/monocroma sin fuentes ni arte externo. Sustituye la referencia de icono por defecto en el proyecto/presets; `icon.svg` histórico se conserva. Estado PROVISIONAL con excepción v1.0 aceptada APP-035/D-084; inspección visual del PNG realizada, launcher físico pendiente. No modifica atlas ni cartas existentes.
+
+## Fuente Home Video (V3)
+
+`assets/fonts/home_video/HomeVideo-Regular.ttf`, de GGBotNet (https://www.ggbot.net), licencia CC0 1.0 (`LICENSE_CC0.txt`). Copiada del proyecto local ALABARDA_CYBERPUNK_H1 a petición del propietario. Se usa solo la variante Regular.
+

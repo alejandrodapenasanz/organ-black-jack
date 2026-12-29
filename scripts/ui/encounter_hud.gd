@@ -65,8 +65,10 @@ func render(encounter: EncounterController, reduced:bool=false) -> void:
 		family_action.visible=timer.first_hand>0;family_action.disabled=false
 		render_clock(timer)
 	objective_label.text = str(progress.title) + " · " + str(progress.get("text",""))
-	pressure_row.visible = encounter.pressure.profile.enabled
-	bar.visible=pressure_row.visible
+	# Tension (pressure) is internal only: it still drives thresholds and
+	# phases, but the player never sees the counter.
+	pressure_row.visible = false
+	bar.visible = false
 	phase_label.visible=encounter.definition.phases.size()>1 or not encounter.abilities.entries.is_empty()
 	if phase_label.visible:
 		phase_label.text="FASE · " + encounter.phases.active().display_name

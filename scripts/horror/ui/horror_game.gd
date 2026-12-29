@@ -1,0 +1,1408 @@
+class_name HorrorGame
+extends Control
+
+## Root of the horror organ blackjack: arena menu (Clash-Royale style
+## buildings), table and black market. Logic lives in HorrorMatch/HorrorProfile; this node only presents
+## settled results and forwards taps.
+
+const GOLD := Color("e7b26a")
+const BLOOD := Color("c0161f")
+const BONE := Color("e6d6c0")
+const ASH := Color("9a857a")
+const DARK := Color("070304")
+## What the rival's wagered organ does to you this hand.
+const RIVAL_POWER_TEXT := {
+	&"brain": "Sabe exactamente cuánto sumas.",
+	&"eye": "Ve las cartas que vienen.",
+	&"lung": "Si se pasa, escupe la carta.",
+	&"heart": "Si gana, te arranca dos órganos.",
+	&"hand": "Puede cambiar una de sus cartas.",
+}
+
+@export var save_path: String = HorrorProfile.DEFAULT_PATH
+## Multiplies every presentation delay. Tests use a tiny value.
+@export var time_scale: float = 1.0
+
+var profile: HorrorProfile
+var match_state: HorrorMatch
+var busy: bool = false
+var save_error: String = ""
+
+var _world: SubViewportContainer
+var _room: CasinoEnvironment
+var _lights: Array[Light3D] = []
+var _light_base: Array[float] = []
+var _world_slot: Control
+var _world_dim: ColorRect
+var _shade: TextureRect
+
+var _menu: Control
+var _menu_info: Label
+var _menu_credits: Label
+var _arena_number: Label
+var _arena_name: Label
+var _arena_rivals: Label
+var _arena_lock: Label
+var _arena_organs: HBoxContainer
+var _play_button: Button
+var _prev_button: Button
+var _next_button: Button
+var _menu_bar: Dictionary = {}
+## Arena shown in the menu carousel.
+var arena: int = 0
+var _swipe_from: float = -1.0
+
+var _table: Control
+var _rival_name: Label
+var _rival_organs: HBoxContainer
+var _hand_label: Label
+var _subtitle: Label
+var _rival_row: HBoxContainer
+var _rival_total: Label
+var _player_row: HBoxContainer
+var _player_total: Label
+var _status: Label
+var _detail: Label
+var _peek_box: VBoxContainer
+var _peek_cards: Array[TextureRect] = []
+var _loot_label: Label
+var _shown_loot: int = 0
+var _deal_button: Button
+var _surrender_button: Button
+var _hit_button: Button
+var _stand_button: Button
+var _table_bar: Dictionary = {}
+
+var _shop: Control
+var _shop_list: VBoxContainer
+var _shop_credits: Label
+var _shop_message: Label
+
+var _result: HorrorEndScreen
+var _menu_level: Label
+
+var _fx: ColorRect
+var _damage: float = 0.0
+var _dread: float = 0.0
+var _shake: float = 0.0
+
+var _sfx_card: AudioStreamPlayer
+var _sfx_hurt: AudioStreamPlayer
+var _sfx_win: AudioStreamPlayer
+var _ambient: AudioStreamPlayer
+var _textures: Dictionary = {}
+## While the rival's turn is replayed the screen must not spoil its result.
+var _replaying: bool = false
+var _shown_rival_hp: int = HorrorRules.MAX_HP
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme = _make_theme()
+	profile = HorrorProfile.new(save_path)
+	profile.load_or_create()
+	_build_world()
+	_build_menu()
+	_build_table()
+	_build_shop()
+	_build_result()
+	_build_fx()
+	_build_audio()
+	if OS.has_feature("mobile"): get_tree().quit_on_go_back = false
+	show_menu()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _shop.visible: show_menu()
+		elif _table.visible and match_state != null and match_state.phase == HorrorMatch.Phase.BETTING and not busy: request_surrender()
+
+
+func _process(delta: float) -> void:
+	_damage = maxf(0.0, _damage - delta * 1.4)
+	_shake = maxf(0.0, _shake - delta * 2.5)
+	var target := 0.0
+	if match_state != null and _table.visible:
+		target = float(match_state.tension) / HorrorRules.MAX_TENSION
+		target = maxf(target, 1.0 - float(match_state.hp) / match_state.max_hp)
+	_dread = move_toward(_dread, target, delta * 0.4)
+	var material := _fx.material as ShaderMaterial
+	material.set_shader_parameter("damage", _damage)
+	material.set_shader_parameter("dread", _dread)
+	position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 18.0 * _shake
+	_layout_world()
+	_flicker_lights()
+	if _table_bar.has("heart"):
+		(_table_bar["heart"] as HorrorHeart).agitation = _dread
+
+
+# --- Screens --------------------------------------------------------------
+
+func show_menu() -> void:
+	match_state = null
+	_table.hide(); _shop.hide(); _result.hide()
+	_menu.show()
+	if profile.needs_donor():
+		var slot := profile.accept_donor()
+		_persist()
+		_menu_info.text = "Despiertas en la morgue. Alguien te ha cosido %s %s ajena." % [HorrorOrgan.article(slot, false).to_lower(), HorrorOrgan.TYPE_NAMES[slot].to_lower()]
+	elif profile.organ_count() == 0:
+		_menu_info.text = "No te queda ningún órgano. Vende la nevera y repón en la tienda."
+	else:
+		_menu_info.text = ""
+	arena = clampi(arena, 0, HorrorArenas.count() - 1)
+	show_arena(arena)
+	_bind_bar(_menu_bar, true)
+	(_menu_bar["heart"] as HorrorHeart).max_hp = _body_max_hp()
+	(_menu_bar["heart"] as HorrorHeart).set_hp(_body_max_hp(), false)
+
+
+## Shows one arena of the carousel: its building, rivals, organs and lock.
+func show_arena(index: int) -> void:
+	arena = clampi(index, 0, HorrorArenas.count() - 1)
+	var data := HorrorArenas.get_arena(arena)
+	var settings := HorrorArenas.config(arena)
+	if _room != null and settings != null:
+		_room.apply_environment(settings)
+		_room.dealer.apply_variant(settings.dealers[settings.dealers.size() - 1])
+		_darken_room(_room)
+	var unlocked := profile.is_unlocked(arena)
+	_world_dim.color = Color(0, 0, 0, 0.35 if unlocked else 0.72)
+	_menu_credits.text = "CRÉDITOS %d   ·   NEVERA %d" % [profile.credits, profile.stash.size()]
+	_menu_level.text = "NIVEL %d   ·   %d/%d XP" % [profile.level, profile.xp, HorrorRules.xp_to_next(profile.level)]
+	_arena_number.text = "ARENA %d" % (arena + 1)
+	_arena_name.text = data["name"]
+	var names := PackedStringArray()
+	if settings != null:
+		for dealer: RunDealerDefinition in settings.dealers: names.append(dealer.display_name)
+	_arena_rivals.text = "Rivales: " + " · ".join(names) + "\nVictoria: +%d créditos" % data["reward"]
+	if profile.is_defeated(arena): _arena_rivals.text += "   ·   CONQUISTADA"
+	_arena_lock.visible = not unlocked
+	_arena_lock.text = "BLOQUEADA\n%d créditos" % data["unlock"]
+	_clear_row(_arena_organs)
+	for id: String in HorrorCatalog.ids_for_arena(arena):
+		var icon := HorrorOrganIcon.new()
+		icon.custom_minimum_size = Vector2(110, 110)
+		icon.modulate = Color.WHITE if unlocked else Color(0.45, 0.4, 0.4)
+		_arena_organs.add_child(icon)
+		icon.show_organ(HorrorOrgan.new(id))
+	if unlocked:
+		_play_button.text = "JUGAR"
+		_play_button.disabled = profile.organ_count() == 0
+	else:
+		_play_button.text = "DESBLOQUEAR · %d" % data["unlock"]
+		_play_button.disabled = arena != profile.unlocked_arenas or profile.credits < int(data["unlock"])
+		if arena != profile.unlocked_arenas: _play_button.text = "DESBLOQUEA ANTES LA ARENA %d" % (arena)
+	_prev_button.disabled = arena == 0
+	_next_button.disabled = arena == HorrorArenas.count() - 1
+
+
+## Carousel step: messages about the previous arena do not follow you.
+func browse_arena(step: int) -> void:
+	if profile.organ_count() > 0: _menu_info.text = ""
+	show_arena(arena + step)
+
+
+func _on_play_pressed() -> void:
+	if profile.is_unlocked(arena):
+		start_match(arena)
+		return
+	var error := profile.unlock_arena(arena)
+	if error.is_empty():
+		_persist()
+		_menu_info.text = "%s abre sus puertas." % HorrorArenas.get_arena(arena)["name"]
+		_play(_sfx_win)
+	else:
+		_menu_info.text = error
+	show_arena(arena)
+
+
+func _on_menu_swipe(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_swipe_from = event.position.x
+		elif _swipe_from >= 0.0:
+			var delta: float = event.position.x - _swipe_from
+			_swipe_from = -1.0
+			if absf(delta) > 120.0: browse_arena(-1 if delta > 0 else 1)
+
+
+func _body_max_hp() -> int:
+	return HorrorRules.MAX_HP + HorrorRules.passive_total(profile.body.values(), "max_hp")
+
+
+func show_shop() -> void:
+	_menu.hide(); _table.hide(); _result.hide()
+	_shop.show()
+	_world_dim.color = Color(0, 0, 0, 0.82)
+	_shop_message.text = ""
+	_rebuild_shop()
+
+
+func start_match(arena_index: int) -> void:
+	if busy or profile.organ_count() == 0 or not profile.is_unlocked(arena_index): return
+	match_state = HorrorMatch.new(profile, arena_index)
+	var rival := match_state.rival
+	var settings := HorrorArenas.config(arena_index)
+	if _room != null and settings != null:
+		_room.apply_environment(settings)
+		_room.dealer.apply_variant(settings.dealers[rival["dealer"]])
+		_darken_room(_room)
+	_menu.hide(); _shop.hide(); _result.hide()
+	_table.show()
+	_world_dim.color = Color(0, 0, 0, 0)
+	_clear_row(_rival_row); _clear_row(_player_row)
+	_rival_name.text = rival["name"]
+	_subtitle.text = "«%s»" % rival["intro"]
+	_shown_loot = 0
+	_shown_rival_hp = match_state.rival_hp
+	_detail.text = ""
+	var heart: HorrorHeart = _table_bar["heart"]
+	heart.max_hp = match_state.max_hp
+	heart.set_hp(match_state.hp, false)
+	_status.text = "ELIGE QUÉ ÓRGANO APOSTAR"
+	_refresh_table()
+
+
+# --- Player requests ------------------------------------------------------
+
+func request_deal() -> void:
+	if busy or match_state == null or not match_state.deal(): return
+	busy = true
+	var m := match_state
+	_shown_rival_hp = m.rival_hp
+	_clear_row(_rival_row); _clear_row(_player_row)
+	_refresh_table(true)
+	_announce_wagers()
+	var delay := 0.0
+	for i: int in range(2):
+		_add_card(_player_row, m.player_hand.card_at(i), false, delay); delay += 0.22
+		_add_card(_rival_row, m.rival_hand.card_at(i), i == HorrorMatch.HIDDEN_INDEX, delay); delay += 0.22
+	_mark_secret(_player_row.get_child(HorrorMatch.HIDDEN_INDEX))
+	if _room != null: _room.dealer.deal()
+	await _wait(delay + 0.15)
+	if m.rival_revealed and m.phase == HorrorMatch.Phase.PLAYER_TURN:
+		# Brain: its secret card turns face up for you alone.
+		var flip := _sync_hand(_rival_row, m.rival_hand, false, 0.0)
+		_mark_secret(_rival_row.get_child(HorrorMatch.HIDDEN_INDEX), "LEÍDA", Color(0.05, 0.4, 0.38, 0.9))
+		await _wait(flip + 0.1)
+	await _after_action()
+
+
+func request_hit() -> void:
+	if busy or match_state == null or not match_state.hit(): return
+	busy = true
+	await _play_player_events()
+	var delay := _sync_hand(_player_row, match_state.player_hand, false, 0.0)
+	await _wait(delay + 0.1)
+	await _after_action()
+
+
+## Hand power: the tapped card is thrown away and a new one comes in.
+func request_swap(index: int) -> void:
+	if busy or match_state == null or not match_state.swap(index): return
+	busy = true
+	_status.text = "TRUCO"
+	var view := _player_row.get_child(index) as Control
+	var out := create_tween()
+	out.tween_property(view, "position:y", view.position.y - 90.0, 0.18 * time_scale)
+	out.parallel().tween_property(view, "modulate:a", 0.0, 0.18 * time_scale)
+	await _wait(0.22)
+	view.position.y += 90.0
+	await _play_player_events()
+	var delay := _sync_hand(_player_row, match_state.player_hand, false, 0.0)
+	await _wait(delay + 0.1)
+	await _after_action()
+
+
+func request_stand() -> void:
+	if busy or match_state == null or not match_state.stand(): return
+	busy = true
+	await _after_action()
+
+
+func request_surrender() -> void:
+	if busy or match_state == null or not match_state.surrender(): return
+	_persist()
+	await _show_result()
+
+
+func on_table_organ(slot: StringName) -> void:
+	if busy or match_state == null: return
+	if match_state.phase == HorrorMatch.Phase.BETTING and match_state.select_wager(slot):
+		var organ := profile.organ(slot)
+		_status.text = "APUESTAS TU %s" % HorrorOrgan.TYPE_NAMES[slot]
+		_detail.text = "%s: %s." % [HorrorRules.POWER_NAMES[slot], organ.power_text()]
+		(_table_bar["cards"][slot] as HorrorOrganCard).pop()
+		_refresh_table(true)
+
+
+func _on_player_card_input(event: InputEvent, view: Control) -> void:
+	var tap: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed
+	if tap and match_state != null and match_state.swaps_left > 0 and view.get_parent() == _player_row:
+		request_swap(view.get_index())
+
+
+# --- Hand flow ------------------------------------------------------------
+
+## Both wagers on screen before the cards: yours and the rival's, with powers.
+func _announce_wagers() -> void:
+	var m := match_state
+	var slot := m.rival_wager_organ.type
+	_status.text = "APUESTAS TU %s" % HorrorOrgan.TYPE_NAMES[m.wager_slot]
+	_subtitle.text = "%s apuesta su %s · %s" % [m.rival["name"], HorrorOrgan.TYPE_NAMES[slot], HorrorRules.POWER_NAMES[slot]]
+	if m.rival_power_cancelled:
+		_subtitle.text += "\nTu cerebro anula su poder."
+	else:
+		_subtitle.text += "\n" + RIVAL_POWER_TEXT[slot]
+	_flash_rival_organ(slot)
+
+
+## Lung saves on the player's last action: the card appears, then is spat out.
+func _play_player_events() -> void:
+	for event: Dictionary in match_state.player_events:
+		if event["kind"] != "saved": continue
+		var view := _add_card(_player_row, event["card"], false, 0.0)
+		await _wait(0.45)
+		_status.text = "¡SEGUNDO ALIENTO!"
+		_detail.text = "Escupes la carta que te reventaba. Te quedan %d." % match_state.saves_left
+		_spit_card(view)
+		_hurt(0.3)
+		await _wait(0.5)
+
+
+## Called after any action that may have resolved the hand.
+func _after_action() -> void:
+	var m := match_state
+	if m.phase == HorrorMatch.Phase.PLAYER_TURN:
+		busy = false
+		_status.text = "TU TURNO"
+		_refresh_table()
+		return
+	# Resolved: replay the rival's turn step by step, then reveal its secret card.
+	_replaying = true
+	var delay := _sync_hand(_player_row, m.player_hand, false, 0.0)
+	_refresh_table(true)
+	await _wait(delay + 0.2)
+	if not m.rival_log.is_empty():
+		_status.text = "TURNO DE %s" % m.rival["name"]
+		for entry: Dictionary in m.rival_log:
+			match entry["kind"]:
+				"hit":
+					_detail.text = "Pide carta."
+					_add_card(_rival_row, entry["card"], false, 0.0)
+					if _room != null: _room.dealer.deal()
+					_refresh_table(true)
+					await _wait(0.7)
+				"swap":
+					_detail.text = "TRUCO: cambia una carta."
+					var view := _rival_row.get_child(int(entry["index"])) as TextureRect
+					_replace_view(view, entry["card"], bool(view.get_meta("hidden", false)), 0.0)
+					_flash_rival_organ(&"hand")
+					_refresh_table(true)
+					await _wait(0.9)
+				"saved":
+					_detail.text = "SEGUNDO ALIENTO: escupe la carta que le reventaba."
+					_spit_card(_rival_row.get_child(int(entry["index"])) as Control)
+					_flash_rival_organ(&"lung")
+					_refresh_table(true)
+					await _wait(0.9)
+				"stand":
+					_detail.text = "Se planta."
+					await _wait(0.6)
+	delay = _sync_hand(_rival_row, m.rival_hand, false, 0.1)
+	await _wait(delay + 0.4)
+	_replaying = false
+	_subtitle.text = ""
+	for row: HBoxContainer in [_player_row, _rival_row]:
+		for child: Node in row.get_children():
+			for tag: Node in child.get_children(): tag.queue_free()
+	_refresh_table(true)
+	await _present_result()
+	_persist()
+	if m.phase == HorrorMatch.Phase.ENDED:
+		await _wait(1.2)
+		await _show_result()
+	busy = false
+	_refresh_table(true)
+
+
+func _present_result() -> void:
+	var m := match_state
+	var r := m.last_result
+	var outcome: int = r["outcome"]
+	var change: int = r["hp_change"]
+	var kept: StringName = r["kept_slot"]
+	var heart: HorrorHeart = _table_bar["heart"]
+	match outcome:
+		HorrorMatch.Outcome.WIN, HorrorMatch.Outcome.NATURAL:
+			var names := PackedStringArray()
+			for organ: HorrorOrgan in r["won"]: names.append(organ.display_name())
+			_status.text = "¡BLACKJACK!" if outcome == HorrorMatch.Outcome.NATURAL else "¡GANAS LA MANO!"
+			_detail.text = "Tu %s vuelve a tu cuerpo. Te llevas: %s." % [HorrorOrgan.TYPE_NAMES[kept].to_lower(), ", ".join(names)]
+			if change > 0: _detail.text += "  +%d vida" % change
+			_play(_sfx_win)
+			if _room != null: _room.dealer.react(1)
+			_refresh_table(true)
+			(_table_bar["cards"][kept] as HorrorOrganCard).pop()
+			_float_text("-%d" % -int(r["rival_hp_change"]), BLOOD, _center_of(_rival_organs))
+			if change > 0: _float_text("+%d" % change, Color("7dff9a"), _center_of(heart))
+			var won: Array = r["won"]
+			for i: int in range(won.size()):
+				_fly_loot(won[i], i)
+			await _wait(0.5 + 0.25 * won.size())
+		HorrorMatch.Outcome.LOSE:
+			var names := PackedStringArray()
+			for organ: HorrorOrgan in r["lost"]: names.append(HorrorOrgan.TYPE_NAMES[organ.type])
+			_status.text = "TE ARRANCAN: " + ", ".join(names)
+			_detail.text = "%d vida" % change
+			if names.size() > 1: _detail.text += "  ·  el corazón pedía más"
+			_hurt(1.0)
+			_shake = 1.0
+			for slot: StringName in r["lost_slots"]:
+				(_table_bar["cards"][slot] as HorrorOrganCard).flash_lost()
+			_float_text("%d" % change, BLOOD, _center_of(heart))
+			_burst(_center_of(heart), BLOOD, 60, 700.0)
+			_subtitle.text = "«%s»" % r["taunt"]
+			if _room != null: _room.dealer.react(-1)
+			_refresh_table(true)
+			await _wait(0.6)
+		_:
+			_status.text = "EMPATE"
+			_detail.text = "Tu %s vuelve a tu cuerpo. Nadie sangra." % HorrorOrgan.TYPE_NAMES[kept].to_lower()
+			_refresh_table(true)
+			(_table_bar["cards"][kept] as HorrorOrganCard).pop()
+	heart.set_hp(m.hp)
+
+
+func _show_result() -> void:
+	_result.time_scale = time_scale
+	await _result.present(match_state, profile)
+
+
+## A won organ leaps from the rival's row to your loot counter.
+func _fly_loot(organ: HorrorOrgan, order: int) -> void:
+	var icon := HorrorOrganIcon.new()
+	icon.size = Vector2(130, 130)
+	icon.pivot_offset = icon.size * 0.5
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(icon)
+	icon.show_organ(organ)
+	var from := _center_of(_rival_organs) - icon.size * 0.5
+	var to := _center_of(_loot_label) - icon.size * 0.5
+	icon.position = from
+	icon.scale = Vector2.ZERO
+	var tween := create_tween()
+	tween.tween_interval(order * 0.25 * time_scale)
+	tween.tween_property(icon, "scale", Vector2.ONE * 1.5, 0.2 * time_scale).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(icon, "position", to, 0.45 * time_scale).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(icon, "scale", Vector2.ONE * 0.5, 0.45 * time_scale)
+	tween.parallel().tween_property(icon, "rotation", TAU, 0.45 * time_scale)
+	tween.tween_callback(func() -> void:
+		icon.queue_free()
+		_shown_loot += 1
+		_loot_label.text = "BOTÍN %d" % _shown_loot
+		_loot_label.pivot_offset = _loot_label.size * 0.5
+		_loot_label.scale = Vector2.ONE * 1.6
+		create_tween().tween_property(_loot_label, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		_burst(_center_of(_loot_label), HorrorEndScreen.FAMILY[organ.tier], 26 + organ.tier * 20, 450.0)
+		_sfx_card.pitch_scale = 1.2 + order * 0.15
+		_play(_sfx_card))
+
+
+func _float_text(text: String, color: Color, at: Vector2) -> void:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", HorrorFonts.bold())
+	label.add_theme_font_size_override("font_size", 72)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 14)
+	add_child(label)
+	label.position = at - Vector2(60, 40)
+	label.pivot_offset = Vector2(60, 40)
+	label.scale = Vector2.ONE * 0.4
+	var tween := create_tween()
+	tween.tween_property(label, "scale", Vector2.ONE * 1.2, 0.18 * time_scale).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - 140, 0.8 * time_scale)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.8 * time_scale).set_delay(0.3 * time_scale)
+	tween.tween_callback(label.queue_free)
+
+
+func _burst(at: Vector2, color: Color, amount: int, speed: float) -> void:
+	var particles := CPUParticles2D.new()
+	particles.position = at
+	particles.amount = maxi(1, amount)
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.lifetime = 0.9
+	particles.spread = 180.0
+	particles.initial_velocity_min = speed * 0.3
+	particles.initial_velocity_max = speed
+	particles.gravity = Vector2(0, 1100)
+	particles.scale_amount_min = 5.0
+	particles.scale_amount_max = 13.0
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([color.lightened(0.5), Color(color, 0.0)])
+	particles.color_ramp = ramp
+	add_child(particles)
+	particles.emitting = true
+	get_tree().create_timer(1.2).timeout.connect(particles.queue_free)
+
+
+func _center_of(node: Control) -> Vector2:
+	return node.global_position - global_position + node.size * 0.5
+
+
+# --- Card presentation ----------------------------------------------------
+
+func _card_texture(card: PlayingCard, hidden: bool) -> Texture2D:
+	var id := 52 if hidden else card.id()
+	if not _textures.has(id): _textures[id] = load("res://assets/cards/card_%02d.png" % id)
+	return _textures[id]
+
+
+func _add_card(row: HBoxContainer, card: PlayingCard, hidden: bool, delay: float) -> TextureRect:
+	var view := TextureRect.new()
+	view.texture = _card_texture(card, hidden)
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	view.custom_minimum_size = Vector2(row.custom_minimum_size.y * 0.69, row.custom_minimum_size.y)
+	view.set_meta("hidden", hidden)
+	view.set_meta("card", card)
+	view.modulate.a = 0.0
+	if row == _player_row:
+		view.mouse_filter = Control.MOUSE_FILTER_STOP
+		view.gui_input.connect(_on_player_card_input.bind(view))
+	else:
+		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(view)
+	view.pivot_offset = view.custom_minimum_size * 0.5
+	var tween := create_tween()
+	tween.tween_interval(delay * time_scale)
+	tween.tween_callback(func() -> void: _play(_sfx_card))
+	view.scale = Vector2.ONE * 1.35
+	tween.tween_property(view, "modulate:a", 1.0, 0.16 * time_scale)
+	tween.parallel().tween_property(view, "scale", Vector2.ONE, 0.16 * time_scale).set_trans(Tween.TRANS_BACK)
+	return view
+
+
+## Flips a card view to another card (or face down) with a quick turn.
+func _replace_view(view: TextureRect, card: PlayingCard, hidden: bool, delay: float) -> void:
+	view.set_meta("hidden", hidden)
+	view.set_meta("card", card)
+	var face := _card_texture(card, hidden)
+	var tween := create_tween()
+	tween.tween_interval(delay * time_scale)
+	tween.tween_property(view, "scale:x", 0.0, 0.1 * time_scale)
+	tween.tween_callback(func() -> void: view.texture = face)
+	tween.tween_callback(_play.bind(_sfx_card))
+	tween.tween_property(view, "scale:x", 1.0, 0.1 * time_scale)
+	tween.parallel().tween_property(view, "modulate:a", 1.0, 0.1 * time_scale)
+
+
+## A card leaves its row at once (so indices match the hand) and a ghost of it
+## is spat upwards in red.
+func _spit_card(view: Control) -> void:
+	var ghost := TextureRect.new()
+	ghost.texture = (view as TextureRect).texture
+	ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ghost.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ghost.size = view.size
+	ghost.position = view.global_position - global_position
+	ghost.pivot_offset = view.size * 0.5
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ghost)
+	view.get_parent().remove_child(view)
+	view.queue_free()
+	var tween := create_tween()
+	tween.tween_property(ghost, "modulate", Color(2.0, 0.3, 0.3), 0.12 * time_scale)
+	tween.tween_property(ghost, "position:y", ghost.position.y - 260, 0.5 * time_scale).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(ghost, "rotation", randf_range(-1.2, 1.2), 0.5 * time_scale)
+	tween.parallel().tween_property(ghost, "modulate:a", 0.0, 0.5 * time_scale)
+	tween.tween_callback(ghost.queue_free)
+	_burst(ghost.position + ghost.size * 0.5, Color("9fffe8"), 30, 500.0)
+
+
+## Brings a row in line with a hand: removes extra cards, flips revealed or
+## replaced ones and deals new ones with a stagger. Returns when the last lands.
+func _sync_hand(row: HBoxContainer, hand: Hand, hide_hole: bool, delay: float) -> float:
+	while row.get_child_count() > hand.count():
+		var gone := row.get_child(row.get_child_count() - 1)
+		row.remove_child(gone)
+		gone.queue_free()
+	for i: int in range(hand.count()):
+		var hidden := hide_hole and i == 1
+		var card := hand.card_at(i)
+		if i < row.get_child_count():
+			var view := row.get_child(i) as TextureRect
+			var shown_card: PlayingCard = view.get_meta("card", null)
+			var was_hidden := bool(view.get_meta("hidden", false))
+			if (was_hidden and not hidden) or shown_card == null or shown_card.id() != card.id() or view.modulate.a < 1.0:
+				_replace_view(view, card, hidden, delay)
+				delay += 0.3
+		else:
+			_add_card(row, card, hidden, delay)
+			delay += 0.3
+	return delay
+
+
+## Total of the rival cards currently face up on screen.
+func _visible_rival_cards() -> int:
+	var hand := Hand.new()
+	for view: Node in _rival_row.get_children():
+		if view.is_queued_for_deletion() or bool(view.get_meta("hidden", false)): continue
+		var card: PlayingCard = view.get_meta("card", null)
+		if card != null: hand.add(card)
+	return hand.total()
+
+
+## Small tag on a card: your secret one, or the rival's read by your brain.
+func _mark_secret(view: Control, text: String = "SECRETA", color: Color = Color(0.45, 0.02, 0.05, 0.85)) -> void:
+	var tag := Label.new()
+	tag.text = text
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	tag.offset_top = -34
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_theme_font_size_override("font_size", 20)
+	tag.add_theme_color_override("font_color", Color("ffd9d0"))
+	var band := StyleBoxFlat.new()
+	band.bg_color = color
+	tag.add_theme_stylebox_override("normal", band)
+	view.add_child(tag)
+
+
+func _flash_rival_organ(slot: StringName) -> void:
+	var organs := match_state.rival_organs
+	for i: int in range(mini(organs.size(), _rival_organs.get_child_count())):
+		if organs[i].type != slot: continue
+		var frame := _rival_organs.get_child(i) as Control
+		frame.pivot_offset = frame.size * 0.5
+		var tween := create_tween()
+		tween.tween_property(frame, "scale", Vector2.ONE * 1.35, 0.15 * time_scale)
+		tween.parallel().tween_property(frame, "modulate", Color(1.8, 0.4, 0.4), 0.15 * time_scale)
+		tween.tween_property(frame, "scale", Vector2.ONE, 0.3 * time_scale)
+		tween.parallel().tween_property(frame, "modulate", Color.WHITE, 0.3 * time_scale)
+	_hurt(0.2)
+
+
+func _clear_row(row: Container) -> void:
+	for child: Node in row.get_children():
+		row.remove_child(child)
+		child.queue_free()
+
+
+# --- Refresh --------------------------------------------------------------
+
+func _refresh_table(keep_text: bool = false) -> void:
+	var m := match_state
+	if m == null: return
+	var betting := m.phase == HorrorMatch.Phase.BETTING
+	var turn := m.phase == HorrorMatch.Phase.PLAYER_TURN
+	_deal_button.visible = betting
+	_surrender_button.visible = betting
+	_hit_button.visible = turn
+	_stand_button.visible = turn
+	_deal_button.disabled = busy or profile.organ(m.wager_slot) == null
+	_surrender_button.disabled = busy or m.hand_number == 0
+	_hit_button.disabled = busy
+	_stand_button.disabled = busy
+	_hand_label.text = "VIDA %d/%d   ·   %s" % [_shown_rival_hp if _replaying else m.rival_hp, m.rival_max_hp,
+		"MANO %d" % m.hand_number if m.hand_number > 0 else "SIN SANGRE AÚN"]
+	if m.rival_hand.count() > 0 and _rival_row.get_child_count() > 0:
+		var hidden_left := false
+		for view: Node in _rival_row.get_children(): hidden_left = hidden_left or bool(view.get_meta("hidden", false))
+		_rival_total.text = "%s · %d%s" % [m.rival["name"], _visible_rival_cards(), " + ?" if hidden_left else ""]
+		_player_total.text = "TÚ · %d" % m.player_hand.total()
+		if turn: _player_total.text += "   (él ve %d + ?)" % m.player_visible_total()
+	else:
+		_rival_total.text = m.rival["name"]
+		_player_total.text = "TÚ"
+	if not keep_text and not busy:
+		if betting and not m.last_result.is_empty():
+			pass  # Keep the previous hand's verdict on screen until the next deal.
+		elif betting:
+			_detail.text = "Toca un órgano para apostarlo: su poder actúa esta mano. Ganas: vuelve y te llevas el suyo. Pierdes: te lo arrancan (−%d vida)." % HorrorRules.LOSS_HP_PER_ORGAN
+		elif turn:
+			_detail.text = _power_hint()
+	if betting and profile.organ(m.wager_slot) != null:
+		_deal_button.text = "APOSTAR %s" % HorrorOrgan.TYPE_NAMES[m.wager_slot]
+	# Eye preview.
+	var preview := m.eye_preview()
+	_peek_box.visible = turn and not preview.is_empty()
+	for i: int in range(_peek_cards.size()):
+		var slot_view: TextureRect = _peek_cards[i]
+		slot_view.visible = i < preview.size()
+		if slot_view.visible: slot_view.texture = _card_texture(preview[i], false)
+	# Hand power: cards you can swap glow.
+	for view: Node in _player_row.get_children():
+		(view as CanvasItem).self_modulate = Color(0.75, 1.2, 1.1) if turn and m.swaps_left > 0 and not busy else Color.WHITE
+	_loot_label.text = "BOTÍN %d" % _shown_loot
+	if not _replaying: _refresh_rival()
+	_bind_bar(_table_bar, false)
+
+
+## What the organ on the table does for you right now.
+func _power_hint() -> String:
+	var m := match_state
+	match m.wager_slot:
+		&"eye": return "MIRADA: arriba a la derecha ves lo que viene."
+		&"brain": return "LECTURA: ves su carta secreta." + ("  Su poder está anulado." if m.rival_power_cancelled else "")
+		&"hand": return "TRUCO: toca una de tus cartas para cambiarla (%d)." % m.swaps_left if m.swaps_left > 0 else "TRUCO gastado."
+		&"lung": return "SEGUNDO ALIENTO: si te pasas, escupes la carta (%d)." % m.saves_left if m.saves_left > 0 else "SEGUNDO ALIENTO gastado."
+		&"heart": return "TODO O NADA: %s." % m.wager_organ.power_text()
+	return "Pide o plántate."
+
+
+func _refresh_rival() -> void:
+	_clear_row(_rival_organs)
+	var m := match_state
+	var showing := m.phase == HorrorMatch.Phase.PLAYER_TURN or busy
+	for i: int in range(m.rival_organs.size()):
+		var frame := PanelContainer.new()
+		var style := StyleBoxFlat.new()
+		var on_table := showing and m.rival_organs[i] == m.rival_wager_organ
+		style.bg_color = Color("140809")
+		style.border_color = BLOOD if on_table else Color("3a1c1c")
+		style.set_border_width_all(5 if on_table else 2)
+		style.set_corner_radius_all(8)
+		if on_table:
+			style.shadow_color = Color(BLOOD, 0.7)
+			style.shadow_size = 10
+		frame.add_theme_stylebox_override("panel", style)
+		var icon := HorrorOrganIcon.new()
+		icon.custom_minimum_size = Vector2(74, 74)
+		frame.add_child(icon)
+		_rival_organs.add_child(frame)
+		icon.show_organ(m.rival_organs[i])
+	for i: int in range(HorrorOrgan.TYPES.size() - m.rival_organs.size()):
+		var gone := Label.new()
+		gone.text = "X"
+		gone.custom_minimum_size = Vector2(56, 74)
+		gone.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gone.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		gone.add_theme_color_override("font_color", Color("5a1a1c"))
+		gone.add_theme_font_size_override("font_size", 40)
+		_rival_organs.add_child(gone)
+
+
+func _bind_bar(bar: Dictionary, preview: bool) -> void:
+	var m := match_state
+	for slot: StringName in HorrorOrgan.TYPES:
+		var card: HorrorOrganCard = bar["cards"][slot]
+		card.bind(slot, profile.organ(slot))
+		card.wagered = not preview and m != null and m.wager_slot == slot and m.phase != HorrorMatch.Phase.ENDED
+		card.locked = preview or busy or m == null or m.phase != HorrorMatch.Phase.BETTING
+		card.queue_redraw_all()
+	if not preview and m != null: (bar["heart"] as HorrorHeart).set_hp(m.hp)
+
+
+func _rebuild_shop() -> void:
+	_clear_row(_shop_list)
+	_shop_credits.text = "CRÉDITOS · %d" % profile.credits
+	_shop_list.add_child(_section("NEVERA · ÓRGANOS GANADOS"))
+	if profile.stash.is_empty():
+		_shop_list.add_child(_note("La nevera está vacía. Gana órganos a tus rivales."))
+	else:
+		for i: int in range(profile.stash.size()):
+			var organ := profile.stash[i]
+			var row := _shop_row(organ, organ.type, "%s\n%s" % [organ.display_name(), HorrorCatalog.describe(organ.id)], "VENDER +%d" % HorrorRules.sell_price(organ), _on_sell.bind(i), true)
+			var implant := Button.new()
+			implant.text = "IMPLANTAR"
+			implant.custom_minimum_size = Vector2(210, 96)
+			implant.add_theme_font_size_override("font_size", 24)
+			implant.add_theme_color_override("font_color", Color("9fe8ff"))
+			implant.pressed.connect(_on_implant.bind(i))
+			row.add_child(implant)
+			row.move_child(implant, row.get_child_count() - 2)
+			_shop_list.add_child(row)
+		var all := Button.new()
+		var total := 0
+		for organ: HorrorOrgan in profile.stash: total += HorrorRules.sell_price(organ)
+		all.text = "VENDER TODO · +%d" % total
+		all.custom_minimum_size.y = 110
+		all.add_theme_color_override("font_color", GOLD)
+		all.pressed.connect(_on_sell_all)
+		_shop_list.add_child(all)
+	var empty := PackedStringArray()
+	for slot: StringName in HorrorOrgan.TYPES:
+		if profile.organ(slot) == null: empty.append(HorrorOrgan.TYPE_NAMES[slot])
+	if not empty.is_empty():
+		var warn := _note("Huecos vacíos: " + ", ".join(empty) + ". Repón antes de jugar.")
+		warn.add_theme_color_override("font_color", BLOOD)
+		_shop_list.add_child(warn)
+	for index: int in range(HorrorArenas.count()):
+		var data := HorrorArenas.get_arena(index)
+		var unlocked := profile.is_unlocked(index)
+		var header := _section("ARENA %d · %s · %s" % [index + 1, data["name"], HorrorCatalog.STYLE_NAMES[index]])
+		if not unlocked: header.add_theme_color_override("font_color", Color("5a3a36"))
+		_shop_list.add_child(header)
+		if not unlocked:
+			_shop_list.add_child(_note("Desbloquea esta arena en el menú (%d créditos) para comprar sus órganos." % data["unlock"]))
+		for id: String in HorrorCatalog.ids_for_arena(index):
+			var organ := HorrorOrgan.new(id)
+			var worn := profile.organ(organ.type)
+			var price := HorrorRules.buy_price(id)
+			var action := "COMPRAR %d" % price
+			if worn != null and worn.id == id: action = "PUESTO"
+			var text := "%s  ·  %s\n%s" % [organ.display_name(), HorrorOrgan.TYPE_NAMES[organ.type], HorrorCatalog.describe(id)]
+			var row := _shop_row(organ, organ.type, text, action, _on_buy.bind(id), false)
+			var button := row.get_child(row.get_child_count() - 1) as Button
+			button.disabled = not unlocked or action == "PUESTO" or profile.credits < price
+			if not unlocked: row.modulate = Color(0.5, 0.45, 0.45)
+			_shop_list.add_child(row)
+	_shop_list.add_child(_note("Implantar o comprar cose el órgano en su hueco; el que llevabas va a la nevera."))
+
+
+func _shop_row(organ: HorrorOrgan, slot: StringName, text: String, action: String, callback: Callable, sell: bool) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	var icon := HorrorOrganIcon.new()
+	icon.custom_minimum_size = Vector2(100, 100)
+	row.add_child(icon)
+	icon.show_organ(organ, slot)
+	var label := Label.new()
+	label.text = text
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(label)
+	if not action.is_empty():
+		var button := Button.new()
+		button.text = action
+		button.custom_minimum_size = Vector2(250, 96)
+		button.add_theme_font_size_override("font_size", 26)
+		button.pressed.connect(callback)
+		if sell: button.add_theme_color_override("font_color", Color("e7b26a"))
+		row.add_child(button)
+	return row
+
+
+func _on_sell(index: int) -> void:
+	var price := profile.sell(index)
+	_shop_message.text = "Vendido por %d créditos. No preguntes adónde va." % price
+	_persist()
+	_rebuild_shop()
+
+
+func _on_implant(index: int) -> void:
+	var organ := profile.stash[index]
+	var error := profile.implant(index)
+	_shop_message.text = error if not error.is_empty() else "Te cosen: %s. Lo que llevabas va a la nevera." % organ.display_name()
+	_persist()
+	_rebuild_shop()
+
+
+func _on_sell_all() -> void:
+	var total := profile.sell_all()
+	_shop_message.text = "La nevera queda vacía: +%d créditos." % total
+	_persist()
+	_rebuild_shop()
+
+
+func _on_buy(organ_id: String) -> void:
+	var error := profile.buy(organ_id)
+	var slot := HorrorCatalog.slot_of(organ_id)
+	_shop_message.text = error if not error.is_empty() else "Te cosen: %s. Duele." % profile.organ(slot).display_name()
+	_persist()
+	_rebuild_shop()
+
+
+# --- Build ----------------------------------------------------------------
+
+func _build_world() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = DARK
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+	_world = SubViewportContainer.new()
+	_world.stretch = true
+	_world.stretch_shrink = 3
+	_world.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_world)
+	var viewport := SubViewport.new()
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.audio_listener_enable_3d = false
+	_world.add_child(viewport)
+	_room = (load("res://scenes/visual/casino_01.tscn") as PackedScene).instantiate()
+	viewport.add_child(_room)
+	_darken_room(_room)
+	# Portrait screen: keep the room's width and show more floor and ceiling,
+	# so the dealer stays whole when the view fills the phone.
+	_room.camera.keep_aspect = Camera3D.KEEP_WIDTH
+	_room.camera.fov = 62
+	# Lift the dealer into the upper half, above the cards.
+	_room.camera.v_offset = -0.75
+	_world_dim = ColorRect.new()
+	_world_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_world_dim)
+	# Darkness rising from the floor and falling from the ceiling keeps cards
+	# and text readable over the room without boxing the scene in.
+	_shade = TextureRect.new()
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.1, 0.4, 0.55, 1.0])
+	gradient.colors = PackedColorArray([Color(0, 0, 0, 0.85), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.0), Color(0.03, 0, 0, 0.7), Color(0.02, 0, 0, 0.94)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill_from = Vector2(0, 0)
+	texture.fill_to = Vector2(0, 1)
+	texture.width = 4
+	texture.height = 256
+	_shade.texture = texture
+	add_child(_shade)
+
+
+## Turn the room into a nightmare: less ambient light, more fog and red.
+## Safe to call after every arena change: each light keeps its horror base
+## energy in metadata so flicker never compounds.
+func _darken_room(room: Node) -> void:
+	_lights.clear()
+	_light_base.clear()
+	for node: Node in room.get_children():
+		if node is WorldEnvironment:
+			var env: Environment = node.environment
+			env.ambient_light_energy = 0.22
+			env.fog_density = 0.07
+			env.fog_light_color = Color("1f0808")
+			env.background_color = Color("030101")
+		elif node is Light3D:
+			var light: Light3D = node
+			if not light.has_meta("horror_base"):
+				if light is OmniLight3D and light.light_color.g > 0.6:
+					light.light_color = Color("3a7a68")
+					light.light_energy = 0.45
+				elif light is OmniLight3D:
+					light.light_energy = 1.6
+				light.set_meta("horror_base", light.light_energy)
+			_lights.append(light)
+			_light_base.append(float(light.get_meta("horror_base")))
+
+
+func _flicker_lights() -> void:
+	for i: int in range(_lights.size()):
+		var energy := _light_base[i]
+		if _lights[i] is SpotLight3D and randf() < 0.02 + 0.08 * _dread: energy *= randf_range(0.05, 0.5)
+		if _lights[i] is OmniLight3D and _lights[i].light_color.r > 0.8:
+			energy *= 1.0 + _dread * (1.5 + sin(Time.get_ticks_msec() * 0.008))
+		_lights[i].light_energy = energy
+
+
+## The room always fills the whole screen; the UI floats over it.
+func _layout_world() -> void:
+	_world.position = Vector2.ZERO
+	_world.size = size
+	_world_dim.position = Vector2.ZERO
+	_world_dim.size = size
+	_shade.position = Vector2.ZERO
+	_shade.size = size
+
+
+func _build_menu() -> void:
+	_menu = _screen()
+	var layout := _column(_menu)
+	layout.add_theme_constant_override("separation", 12)
+	var top := HBoxContainer.new()
+	layout.add_child(top)
+	_menu_credits = _note("")
+	_menu_credits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu_credits.add_theme_color_override("font_color", GOLD)
+	_menu_credits.add_theme_font_size_override("font_size", 30)
+	_menu_credits.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	top.add_child(_menu_credits)
+	var shop := Button.new()
+	shop.text = "TIENDA"
+	shop.custom_minimum_size = Vector2(240, 100)
+	shop.add_theme_color_override("font_color", GOLD)
+	shop.pressed.connect(show_shop)
+	top.add_child(shop)
+	_menu_level = _banner_label(30, Color("9fe8ff"))
+	_menu_level.add_theme_font_override("font", HorrorFonts.bold())
+	_menu_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	layout.add_child(_menu_level)
+	var title := Label.new()
+	title.text = "ORGAN BLACKJACK"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", HorrorFonts.bold())
+	title.add_theme_font_size_override("font_size", 64)
+	title.add_theme_color_override("font_color", BLOOD)
+	title.add_theme_color_override("font_outline_color", Color.BLACK)
+	title.add_theme_constant_override("outline_size", 12)
+	layout.add_child(title)
+	# Arena banner.
+	_arena_number = _banner_label(34, BONE)
+	layout.add_child(_arena_number)
+	_arena_name = _banner_label(58, GOLD)
+	_arena_name.add_theme_font_override("font", HorrorFonts.bold())
+	layout.add_child(_arena_name)
+	_arena_rivals = _banner_label(24, Color("cdb8a8"))
+	_arena_rivals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(_arena_rivals)
+	# The building itself shows through this area; swipe or use the arrows.
+	var stage := Control.new()
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.mouse_filter = Control.MOUSE_FILTER_STOP
+	stage.gui_input.connect(_on_menu_swipe)
+	layout.add_child(stage)
+	_prev_button = _arrow("<", stage, true)
+	_prev_button.pressed.connect(browse_arena.bind(-1))
+	_next_button = _arrow(">", stage, false)
+	_next_button.pressed.connect(browse_arena.bind(1))
+	_arena_lock = _banner_label(56, Color("ff5a5a"))
+	_arena_lock.add_theme_font_override("font", HorrorFonts.bold())
+	_arena_lock.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_arena_lock.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_arena_lock.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_arena_lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(_arena_lock)
+	var unlocks := _banner_label(22, ASH)
+	unlocks.text = "ÓRGANOS QUE DESBLOQUEA EN LA TIENDA"
+	layout.add_child(unlocks)
+	_arena_organs = HBoxContainer.new()
+	_arena_organs.alignment = BoxContainer.ALIGNMENT_CENTER
+	_arena_organs.add_theme_constant_override("separation", 12)
+	layout.add_child(_arena_organs)
+	_menu_info = _banner_label(26, BLOOD)
+	_menu_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(_menu_info)
+	_play_button = Button.new()
+	_play_button.custom_minimum_size.y = 150
+	_play_button.add_theme_font_size_override("font_size", 56)
+	_play_button.add_theme_color_override("font_color", Color("fff0d0"))
+	_play_button.add_theme_stylebox_override("normal", _box(Color("6e0d14"), Color("e0303a")))
+	_play_button.add_theme_stylebox_override("hover", _box(Color("8a1018"), Color("ff5a5a")))
+	_play_button.add_theme_stylebox_override("pressed", _box(Color("4a080d"), Color("ff8080")))
+	_play_button.pressed.connect(_on_play_pressed)
+	layout.add_child(_play_button)
+	_menu_bar = _make_bar(layout)
+
+
+func _banner_label(font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 10)
+	return label
+
+
+func _arrow(text: String, stage: Control, left: bool) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(110, 180)
+	button.add_theme_font_size_override("font_size", 64)
+	button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT if left else Control.PRESET_CENTER_RIGHT)
+	button.grow_horizontal = Control.GROW_DIRECTION_END if left else Control.GROW_DIRECTION_BEGIN
+	button.grow_vertical = Control.GROW_DIRECTION_BOTH
+	stage.add_child(button)
+	return button
+
+
+func _build_table() -> void:
+	_table = _screen()
+	var layout := _column(_table)
+	layout.add_theme_constant_override("separation", 10)
+	var top := HBoxContainer.new()
+	layout.add_child(top)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(names)
+	_rival_name = Label.new()
+	_rival_name.add_theme_font_override("font", HorrorFonts.bold())
+	_rival_name.add_theme_font_size_override("font_size", 46)
+	_rival_name.add_theme_color_override("font_color", BLOOD)
+	names.add_child(_rival_name)
+	_hand_label = _note("")
+	names.add_child(_hand_label)
+	_loot_label = Label.new()
+	_loot_label.text = "BOTÍN 0"
+	_loot_label.add_theme_font_override("font", HorrorFonts.bold())
+	_loot_label.add_theme_font_size_override("font_size", 34)
+	_loot_label.add_theme_color_override("font_color", GOLD)
+	_loot_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_loot_label.add_theme_constant_override("outline_size", 8)
+	names.add_child(_loot_label)
+	_rival_organs = HBoxContainer.new()
+	_rival_organs.add_theme_constant_override("separation", 6)
+	top.add_child(_rival_organs)
+	_world_slot = Control.new()
+	_world_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_world_slot.custom_minimum_size.y = 380
+	_world_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(_world_slot)
+	_subtitle = Label.new()
+	_subtitle.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_subtitle.offset_top = -90
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_subtitle.add_theme_font_size_override("font_size", 32)
+	_subtitle.add_theme_color_override("font_color", Color("f0d8c8"))
+	_subtitle.add_theme_color_override("font_outline_color", Color.BLACK)
+	_subtitle.add_theme_constant_override("outline_size", 10)
+	_world_slot.add_child(_subtitle)
+	_rival_total = _note("")
+	layout.add_child(_rival_total)
+	var dealer_line := HBoxContainer.new()
+	layout.add_child(dealer_line)
+	_rival_row = _card_row(190)
+	_rival_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dealer_line.add_child(_rival_row)
+	_peek_box = VBoxContainer.new()
+	dealer_line.add_child(_peek_box)
+	var peek_label := _note("PRÓXIMA")
+	peek_label.add_theme_font_size_override("font_size", 20)
+	_peek_box.add_child(peek_label)
+	var peek_row := HBoxContainer.new()
+	peek_row.add_theme_constant_override("separation", -40)
+	_peek_box.add_child(peek_row)
+	for i: int in range(3):
+		var peek := TextureRect.new()
+		peek.custom_minimum_size = Vector2(104, 150)
+		peek.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		peek.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		peek.modulate = Color("9fffe8")
+		peek_row.add_child(peek)
+		_peek_cards.append(peek)
+	_status = Label.new()
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.add_theme_font_override("font", HorrorFonts.bold())
+	_status.add_theme_font_size_override("font_size", 44)
+	_status.add_theme_color_override("font_color", Color("f2e2cf"))
+	layout.add_child(_status)
+	_detail = _note("")
+	_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail.custom_minimum_size.y = 76
+	layout.add_child(_detail)
+	_player_row = _card_row(210)
+	layout.add_child(_player_row)
+	_player_total = _note("TÚ")
+	layout.add_child(_player_total)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 14)
+	actions.custom_minimum_size.y = 124
+	layout.add_child(actions)
+	_surrender_button = _action("RENDIRSE", request_surrender, actions)
+	_surrender_button.size_flags_stretch_ratio = 0.55
+	_surrender_button.add_theme_font_size_override("font_size", 28)
+	_deal_button = _action("REPARTIR", request_deal, actions)
+	_deal_button.add_theme_font_size_override("font_size", 30)
+	_hit_button = _action("PEDIR", request_hit, actions)
+	_stand_button = _action("PLANTARSE", request_stand, actions)
+	_table_bar = _make_bar(layout)
+	for slot: StringName in HorrorOrgan.TYPES:
+		(_table_bar["cards"][slot] as HorrorOrganCard).pressed.connect(on_table_organ)
+
+
+func _build_shop() -> void:
+	_shop = _screen()
+	var layout := _column(_shop)
+	var title := Label.new()
+	title.text = "MERCADO NEGRO"
+	title.add_theme_font_override("font", HorrorFonts.bold())
+	title.add_theme_font_size_override("font_size", 72)
+	title.add_theme_color_override("font_color", Color("e7b26a"))
+	layout.add_child(title)
+	_shop_credits = _note("")
+	_shop_credits.add_theme_font_size_override("font_size", 36)
+	_shop_credits.add_theme_color_override("font_color", BONE)
+	layout.add_child(_shop_credits)
+	_shop_message = _note("")
+	_shop_message.add_theme_color_override("font_color", Color("e7b26a"))
+	layout.add_child(_shop_message)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(scroll)
+	_shop_list = VBoxContainer.new()
+	_shop_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_shop_list.add_theme_constant_override("separation", 14)
+	scroll.add_child(_shop_list)
+	var back := Button.new()
+	back.text = "VOLVER"
+	back.custom_minimum_size.y = 120
+	back.pressed.connect(show_menu)
+	layout.add_child(back)
+
+
+func _build_result() -> void:
+	_result = HorrorEndScreen.new()
+	add_child(_result)
+	_result.hide()
+	_result.continue_pressed.connect(show_menu)
+	_result.shop_pressed.connect(show_shop)
+
+
+func _build_fx() -> void:
+	_fx = ColorRect.new()
+	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var material := ShaderMaterial.new()
+	material.shader = load("res://assets/shaders/horror_overlay.gdshader")
+	_fx.material = material
+	add_child(_fx)
+
+
+func _build_audio() -> void:
+	_sfx_card = _player("res://assets/audio/card.wav", -6.0)
+	_sfx_hurt = _player("res://assets/audio/casino_01/loss.wav", 0.0)
+	_sfx_win = _player("res://assets/audio/casino_01/win.wav", -4.0)
+	_ambient = _player("res://assets/audio/room.wav", -10.0)
+	_ambient.pitch_scale = 0.8
+	_ambient.finished.connect(_ambient.play)
+	if DisplayServer.get_name() != "headless": _ambient.play()
+
+
+func _make_bar(parent: Control) -> Dictionary:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0c0506")
+	style.border_color = Color("3d1213")
+	style.border_width_top = 4
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 10; style.content_margin_right = 10
+	style.content_margin_top = 10; style.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", style)
+	parent.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	panel.add_child(row)
+	var heart := HorrorHeart.new()
+	row.add_child(heart)
+	var cards := {}
+	for slot: StringName in HorrorOrgan.TYPES:
+		var card := HorrorOrganCard.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(card)
+		card.bind(slot, profile.organ(slot))
+		cards[slot] = card
+	return {"heart": heart, "cards": cards}
+
+
+# --- Small builders -------------------------------------------------------
+
+func _screen() -> Control:
+	var screen := Control.new()
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(screen)
+	screen.hide()
+	return screen
+
+
+func _column(screen: Control) -> VBoxContainer:
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side: String in ["left", "right"]: margin.add_theme_constant_override("margin_" + side, 28)
+	margin.add_theme_constant_override("margin_top", 56)
+	margin.add_theme_constant_override("margin_bottom", 28)
+	screen.add_child(margin)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 18)
+	layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(layout)
+	return layout
+
+
+func _card_row(height: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.custom_minimum_size.y = height
+	row.add_theme_constant_override("separation", -26)
+	return row
+
+
+func _action(text: String, callback: Callable, parent: Control) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+
+func _note(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_color_override("font_color", ASH)
+	return label
+
+
+func _section(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_override("font", HorrorFonts.bold())
+	label.add_theme_font_size_override("font_size", 34)
+	label.add_theme_color_override("font_color", BLOOD)
+	return label
+
+
+func _player(path: String, volume: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.stream = load(path)
+	player.volume_db = volume
+	add_child(player)
+	return player
+
+
+func _play(player: AudioStreamPlayer) -> void:
+	if player != null and DisplayServer.get_name() != "headless": player.play()
+
+
+func _hurt(amount: float) -> void:
+	_damage = maxf(_damage, amount)
+	if amount >= 1.0: _play(_sfx_hurt)
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(maxf(0.001, seconds * time_scale)).timeout
+
+
+func _persist() -> void:
+	save_error = profile.save()
+	if not save_error.is_empty(): push_warning(save_error)
+
+
+func _make_theme() -> Theme:
+	var t := Theme.new()
+	t.default_font = HorrorFonts.regular()
+	t.default_font_size = 28
+	var terminal: Font = HorrorFonts.bold()
+	t.set_color("font_color", "Label", BONE)
+	t.set_font("font", "Button", terminal)
+	t.set_font_size("font_size", "Button", 38)
+	t.set_color("font_color", "Button", Color("e3cdb6"))
+	t.set_color("font_hover_color", "Button", Color("ffe2d6"))
+	t.set_color("font_pressed_color", "Button", Color("ffffff"))
+	t.set_color("font_disabled_color", "Button", Color("5a4542"))
+	t.set_stylebox("normal", "Button", _box(Color("180a0b"), Color("5a1519")))
+	t.set_stylebox("hover", "Button", _box(Color("220c0e"), Color("a51d26")))
+	t.set_stylebox("pressed", "Button", _box(Color("3a0c10"), Color("e0303a")))
+	t.set_stylebox("disabled", "Button", _box(Color("0d0707"), Color("2a1617")))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	var grabber := StyleBoxFlat.new()
+	grabber.bg_color = Color("5a1519")
+	t.set_stylebox("grabber", "VScrollBar", grabber)
+	t.set_stylebox("scroll", "VScrollBar", StyleBoxEmpty.new())
+	return t
+
+
+func _box(bg: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = border
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 18; style.content_margin_right = 18
+	style.content_margin_top = 10; style.content_margin_bottom = 10
+	style.shadow_color = Color(0, 0, 0, 0.6)
+	style.shadow_size = 6
+	return style

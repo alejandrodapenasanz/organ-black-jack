@@ -37,6 +37,11 @@ func peek() -> PlayingCard:
 	return null if remaining() == 0 else _cards[_cursor]
 
 
+## The card `offset` positions after the next one, without drawing it.
+func peek_at(offset: int) -> PlayingCard:
+	return null if offset < 0 or offset >= remaining() else _cards[_cursor + offset]
+
+
 func draw() -> PlayingCard:
 	var card := peek()
 	if card != null:

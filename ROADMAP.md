@@ -20,6 +20,24 @@ D-058: H7 World Hub; H8 Encounter Engine; H9 modos; H10 Casino 01; H11 progresi�
 
 No existe H4.5. H4 COMPLETED por APP-013/D-043; el encargo posterior D-044 autorizó H5 visual, ahora COMPLETED por APP-016/D-053. D-038 por sí solo no inició ninguno.
 
+<a id="v3"></a>
+## V3 — Terror con vida y órganos
+
+Estado: READY_FOR_REVIEW
+
+**Alcance:** encargo del propietario 2026-12-26, D-092. Vida, cinco órganos apostables con poderes que cuestan vida, barra inferior de órganos con corazón de vida, estilo terror, tensión solo interna y mercado negro para vender botín y reponer/mejorar órganos. [Diseño y valores](docs/v3/HORROR_ORGANS.md).
+
+**6 tareas, 0 completadas, 6 verificadas, 6 pendientes (aceptación), 0 bloqueadas.**
+
+| ID | Tarea y descripción | Estado | Criterios de aceptación | Dependencias |
+| --- | --- | --- | --- | --- |
+| V3-T01 | Vida y apuesta de órganos por mano. | VERIFIED | HP 100, −25 por órgano perdido, muerte a 0 (coste por uso sustituido por D-095); pruebas V-101. | D-092. |
+| V3-T02 | Cinco órganos y sus poderes. | VERIFIED | Cerebro, ojo, pulmón, corazón, mano con poderes por nivel de familia (D-095). | V3-T01. |
+| V3-T03 | Mesa con barra inferior de órganos y corazón de vida. | VERIFIED | Barra estilo cartas, corazón con HP, revisión de capturas. | V3-T01/02. |
+| V3-T04 | Estilo terror y tensión interna. | VERIFIED | Filtro, sala oscura, sin contador visible (también oculto en el HUD clásico). | V3-T03. |
+| V3-T05 | Botín y mercado negro. | VERIFIED | Órganos ganados a la nevera, venta, reposición y mejora cibernética/abisal persistentes. | V3-T01. |
+| V3-T06 | Partida arcade: el órgano apostado es el poder; experiencia y pantalla final. | VERIFIED | Poderes por nivel para ambos lados, órgano devuelto al ganar, botín al inventario (implantar/vender), VICTORIA/DERROTA animadas con botín y experiencia; V-101 2026-12-29. | D-095, V3-T01/02/05. |
+
 <a id="infra"></a>
 <a id="v2"></a>
 ## V2 — Horror Competitive Prototype
